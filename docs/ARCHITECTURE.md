@@ -1,0 +1,107 @@
+# Proposed Software Architecture
+
+> **Status: planned design, not an implemented system.** Revisit during STEP 02 when dependencies and versions are verified.
+
+## Decision
+Use a small layered architecture with dependency direction toward Core, and infrastructure implementations supplied to the WinForms presentation layer. Keep OOP boundaries understandable for YMH219, avoiding unnecessary frameworks.
+
+```mermaid
+flowchart TD
+  UI["Translator.App (WinForms)"] --> CORE["Translator.Core (models, validation, interfaces)"]
+  UI --> INFRA["Translator.Infrastructure (adapters)"]
+  INFRA --> CORE
+  INFRA --> API["Translation API (MyMemory candidate)"]
+  INFRA --> STORE["Local JSON history (optional)"]
+  TEST["Translator.Tests"] --> CORE
+  TEST --> INFRA
+```
+
+## Intended projects
+- `Translator.App`: `net10.0-windows`, UI, dependency wiring, translation status and friendly error presentation.
+- `Translator.Core`: `net10.0`, `TranslationRequest`, `TranslationResult`, `Language`, validation, `ITranslationService`, optional `IHistoryRepository`.
+- `Translator.Infrastructure`: `net10.0`, HTTP translation client, provider-specific DTOs, local JSON repository. Platform-specific TTS should remain in `Translator.App` or a separate Windows-only adapter to avoid contaminating Core.
+- `Translator.Tests`: `net10.0`, deterministic unit tests and fake HTTP handler-based integration tests.
+Final project names and references must be verified when scaffolding.
+
+## Responsibilities and boundaries
+- **MainForm**: displays text/language controls, starts/cancels actions, displays status; should not construct API URLs or parse JSON.
+- **TranslationValidator**: confirms supported language pair, required text and configured input size.
+- **ITranslationService**: asynchronous `TranslateAsync(TranslationRequest, CancellationToken)`; implementation owns provider-specific HTTP behavior.
+- **MyMemoryTranslationService**: creates encoded HTTP request, uses injected `HttpClient`, checks HTTP and provider statuses, parses and validates JSON.
+- **LanguageCatalog**: defines only provider-verified supported codes, not assumed language coverage.
+- **JsonHistoryRepository (optional)**: persists explicitly enabled, successful translations under user-local data with safe file handling.
+- **HistoryForm (optional)**: displays prior translations without contacting remote provider.
+- **Speech adapter (optional)**: uses installed Windows voices, reports unavailable voices.
+
+## Sequence — real translation
+```mermaid
+sequenceDiagram
+  actor User
+  participant Form as MainForm
+  participant Core as Validation/Core
+  participant Service as ITranslationService
+  participant API as External Translation API
+  User->>Form: Select languages, enter text, Translate
+  Form->>Core: Validate request
+  Core-->>Form: Valid or errors
+  Form->>Service: TranslateAsync(request, cancellationToken)
+  Service->>API: HTTP GET/POST asynchronously
+  API-->>Service: HTTP response / JSON
+  Service-->>Form: Result / typed error
+  Form-->>User: Translation or clear error; responsive UI
+```
+
+## Class relationships (proposed)
+```mermaid
+classDiagram
+  class TranslationRequest {
+    +string SourceText
+    +string SourceLanguage
+    +string TargetLanguage
+  }
+  class TranslationResult {
+    +string TranslatedText
+    +string Provider
+  }
+  class ITranslationService {
+    <<interface>>
+    +TranslateAsync(request, cancellationToken)
+  }
+  class MyMemoryTranslationService {
+    -HttpClient httpClient
+    +TranslateAsync(request, cancellationToken)
+  }
+  class TranslationValidator {
+    +Validate(request)
+  }
+  class MainForm
+  ITranslationService <|.. MyMemoryTranslationService
+  MainForm --> ITranslationService
+  MainForm --> TranslationValidator
+  ITranslationService ..> TranslationRequest
+  ITranslationService ..> TranslationResult
+```
+
+## State model
+```mermaid
+stateDiagram-v2
+  [*] --> Idle
+  Idle --> Validating: Translate
+  Validating --> Idle: Invalid
+  Validating --> Translating: Valid
+  Translating --> Success: Response accepted
+  Translating --> Failed: Network/HTTP/JSON error
+  Translating --> Cancelled: Cancel
+  Success --> Idle
+  Failed --> Idle
+  Cancelled --> Idle
+```
+
+## Failure boundaries
+Use request cancellation and timeouts, typed error translation, request/response validation, and clear user messaging. HTTP failures must not crash the form. No fabricated fallback translation. Ignore stale responses if a user changes inputs mid-request.
+
+## Security/privacy
+The text submitted is transferred to an external provider. Avoid submitting sensitive material. Never commit API keys, local translation history, or secrets. No background network calls unrelated to a user-requested translation.
+
+## Alternatives
+Direct calls from Form are easier initially but break assignment's service encapsulation goal. A heavy enterprise architecture adds no educational value. Keep thin Core/Infrastructure separation, with an ADR in [DECISIONS.md](DECISIONS.md).

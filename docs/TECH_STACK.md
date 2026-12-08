@@ -1,0 +1,24 @@
+# Proposed Technology Stack
+
+> Planning choices; no SDK or NuGet package versions have been verified or installed by this PR.
+
+| Technology | Purpose | Rationale | Verification before use |
+|---|---|---|---|
+| C# | App logic | Professor requirement | Installed compiler |
+| .NET 10 | Runtime/SDK | Current project convention; not imposed by handout | SDK and Windows targeting support |
+| Windows Forms | Desktop UI | Professor requirement | Windows build/runtime |
+| `HttpClient` | HTTP requests | Built-in and asynchronous | Real provider test |
+| `System.Text.Json` | Response/history serialization | Built into .NET | Actual response DTO verification |
+| MyMemory API (candidate) | External translation | Teacher-listed keyless example | Provider terms, quotas, languages, schema, privacy and live availability |
+| xUnit (proposed) | Unit/integration tests | Deterministic automated checks | NuGet compatibility |
+| GitHub Actions (proposed) | Windows CI | Reproducible builds/tests | Available runner and permissions |
+| `System.Speech` (optional) | Local TTS | Possible Windows speech voice support | Voice availability and compatibility |
+
+## Alternatives
+- LibreTranslate or another authorized provider if MyMemory's terms, rate limits or schema make it unsuitable.
+- XML not necessary; JSON response parsing is explicitly taught.
+- Database not necessary for minimum scope; optional history can use LocalAppData JSON.
+- Full dependency injection frameworks and application servers are unnecessary for the assignment.
+
+## Implementation check
+Document verified versions in this file when STEP 02 begins. Pin packages only after compatibility checks, and record changes in DECISIONS.md.

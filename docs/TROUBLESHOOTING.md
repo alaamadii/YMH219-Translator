@@ -1,0 +1,19 @@
+# Troubleshooting Guide
+
+> Proposed cases; verified resolutions and exact commands will be added as issues are encountered.
+
+| Problem | Likely cause | Suggested diagnostic |
+|---|---|---|
+| App fails to launch | Windows runtime missing / wrong architecture | Check `dotnet --info` and target framework |
+| Build errors | SDK missing or incompatible NuGet packages | Inspect actual build output, restore packages |
+| No translation received | Offline network, provider outage, invalid input | Test network and review sanitized status |
+| Request takes too long | Provider slow or blocked | Confirm configured timeout and cancellation |
+| HTTP 429 | Provider rate limit | Wait; inspect official quota guidance |
+| Provider response invalid | JSON schema changed, non-JSON response | Inspect sanitized sample response, update DTO tests |
+| Wrong characters | Unicode/display controls | Verify UTF-8 response and font |
+| Languages missing | Provider doesn't support requested code | Check official language support |
+| History won't load | Missing/corrupt local JSON | Back up file safely; handle error rather than overwrite |
+| TTS silent | No voice installed for selected language | Check Windows voices; feature is optional |
+
+## Report an issue
+Record Windows and .NET versions, reproducible steps, sanitized errors, expected/actual results and the PR/commit. Never share API keys or private translation text.

@@ -1,0 +1,27 @@
+# User Guide (Planned)
+
+> Not yet executable. Replace this guide with verified instructions/screenshots after implementation.
+
+## Prerequisites
+Windows machine, compatible installed .NET runtime (target .NET 10 pending confirmation), and network access to the configured translation service.
+
+## Expected workflow
+1. Open the Translator desktop application.
+2. Choose source language.
+3. Choose target language.
+4. Type the text to translate.
+5. Press **Translate**.
+6. Read the translated result or friendly error message.
+7. Optionally copy output, reverse languages, or view history when features exist.
+
+## Offline behavior
+The application must not crash. It should explain the network/service problem and retain user text.
+
+## Optional history
+When implemented, history should be user-controlled, stored locally and have deletion behavior. Do not mistake history for a professor-mandated feature.
+
+## Privacy
+Texts submitted for translation are sent to a third-party provider. Avoid entering confidential or identifying information.
+
+## Installation, screenshots and troubleshooting
+Precise build/start steps and authentic screenshots will be added in implementation PRs. Consult [TROUBLESHOOTING.md](TROUBLESHOOTING.md) once verified.
