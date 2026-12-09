@@ -76,6 +76,16 @@ PR #4 merged. Added immutable request/language models, typed result/error, async
 - **Gaps addressed:** added a fake response-content failure test for the adapter's `IOException` to `Network` mapping; added App tests for typed timeout, rate-limit, provider-rejection, invalid-response, and unexpected-error feedback.
 - **Privacy review:** searched production App/Core/Infrastructure source for logging, URI/content logging, and credentials. No logging of submitted or translated text, request URIs, or credentials was found. History remains opt-in plaintext under LocalAppData; speech remains local.
 - **Validation:** `dotnet restore Translator.slnx` passed; `dotnet build Translator.slnx --configuration Release --no-restore` passed with 0 warnings/errors; `dotnet test Translator.slnx --configuration Release --no-build` passed 58 tests (21 Core, 23 Infrastructure, 14 App), 0 failed/skipped. Targeted Infrastructure and App test commands also passed 23 and 14 tests.
-- **Manual UI:** launched the Release app and verified that Translate with empty input shows the validation message without sending a request. No phase live-provider test was performed. Full live translation, offline behavior, UI responsiveness/cancellation, history restart/corruption, speech playback, and screenshots remain pending.
-- **CI:** no Phase 07 CI result has been checked.
-- **PR:** [#8](https://github.com/alaamadii/YMH219-Translator/pull/8) — open against `main`.
+- **Manual UI:** launched the Release app and verified that Translate with empty input shows the validation message without sending a request. No phase live-provider test was performed. At Phase 07 close, full live translation, offline behavior, UI responsiveness/cancellation, history restart/corruption, speech playback, and screenshots remained pending; screenshots were added in Phase 08.
+- **CI:** Windows `.NET CI` `build-test` passed for PR #8, run [48343339890](https://github.com/alaamadii/YMH219-Translator/actions/runs/48343339890).
+- **PR:** [#8](https://github.com/alaamadii/YMH219-Translator/pull/8) — merged into `main` (`1085999`).
+
+## Phase 08 — Final submission preparation
+- **Branch:** `docs/final-submission`
+- **Base:** latest fetched `origin/main` at `1085999`, including merged PR #8.
+- **Scope:** final submission documentation and author-provided screenshots only; no application code changes.
+- **Screenshots:** two user-provided images in `docs/images/` show a sample translation and the ready form. They were reviewed for visible credentials or identifying data and are linked from README. They are not recorded as Phase 08 live-provider evidence.
+- **Author details:** the author requested omission of the student number; README includes the author's name only and the checklist requirement remains pending.
+- **Manual acceptance:** one user-authorized live UI request using generic `Hello` for `en|tr` displayed a response on 2026-12-09. This single check does not verify other pairs. Offline behavior, responsiveness/cancellation, history restart/corruption, and speech playback remain unverified.
+- **Validation:** `dotnet restore Translator.slnx` passed. The normal-output Release build was blocked because the already-open Translator.App held output assemblies; without closing it, an isolated-output Release build passed with 0 warnings/errors. `dotnet test Translator.slnx --configuration Release --no-build` and the test run against isolated outputs both passed 58 tests (21 Core, 23 Infrastructure, 14 App), 0 failed/skipped. Exact commands are in TESTING.md.
+- **PR:** [#9](https://github.com/alaamadii/YMH219-Translator/pull/9) — open against `main`; CI status not checked.

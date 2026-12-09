@@ -39,3 +39,6 @@ Source text and pair: sent to MyMemory over HTTPS only on explicit Translate act
 
 ## Phase 07 focused review
 Production App, Core, and Infrastructure source was searched for logging and credential patterns. No application logging of submitted/translated text, request URIs, or credentials, and no configured credentials were found. The adapter necessarily places the submitted segment in the MyMemory HTTPS request as required by its API; this is transmission to the provider, not application logging. History remains plaintext under LocalAppData after an explicit save. This was a focused source review, not a penetration test or verification of provider-side retention.
+
+## Phase 08 screenshot review
+The two author-provided screenshots linked from README were visually reviewed and show only the application with generic sample content; no credentials or identifying details were visible. Keep screenshots free of private translation history and sensitive content.
