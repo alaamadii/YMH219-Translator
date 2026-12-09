@@ -25,3 +25,6 @@ One feature branch/PR at a time, no direct writes to main after initialization, 
 
 ## Phase exit gates
 02: Windows build and starter tests, CI configured. 03: models/validation tested. 04: provider verified, live smoke test and deterministic failures tested. 05: responsive UI and offline demonstration. 06: optional features independently verified. 07: actual acceptance evidence. 08: screenshots, author details and README reviewed. Documentation alone cannot complete implementation gates.
+
+## Phase 02 status
+Scaffold prepared on feature branch; verification pending Windows CI. Phase 03 and later not started. Do not mark Phase 02 fully complete until restore, build and tests pass.

@@ -25,3 +25,6 @@
 
 ## 2026-12-09 — Planning refinement
 PR #1 merged. Follow-up expands technical contracts, acceptance rules, UI events, provider verification, tests and submission gates. No code or tests introduced. Provider verification and Windows build remain pending.
+
+## Phase 02 — Initialization
+Branch chore/initialize-project. PR #1 and #2 merged. Added five projects, SLNX, shared settings, SDK selection, minimal WinForms shell, four architecture smoke tests and Windows CI. Git 2.47.3 available; dotnet absent in local environment. User authorized scaffolding with CI verification. Restore/build/test and GUI launch not performed locally. CI pending. No later-phase logic implemented.

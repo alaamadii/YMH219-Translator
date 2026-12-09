@@ -48,3 +48,6 @@ No authentic application screenshots exist yet. At least **two real screenshots*
 
 ## Author
 **Alaa Madi** — student number **to be added by the student** before final submission.
+
+## Phase 02 — Initialization update
+The five-project .NET 10 solution and minimal Windows Forms shell are now scaffolded on the initialization branch. Earlier planning descriptions are historical; translation features remain unimplemented. On Windows with .NET 10 SDK: `dotnet restore Translator.slnx`, `dotnet build Translator.slnx -c Release`, `dotnet test Translator.slnx -c Release`, `dotnet run --project src/Translator.App`. Local SDK unavailable; Windows CI verification and manual GUI launch pending. See docs/DEVELOPMENT.md.

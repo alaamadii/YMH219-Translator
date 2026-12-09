@@ -38,3 +38,6 @@ The attached professor handout leaves `Son Teslim` blank. Confirm via Classroom/
 
 ## Evidence plan
 Map mandatory requirements to source paths and actual test results. Capture docs/screenshots/01-successful-translation.png and 02-offline-error.png from running app. Verify README links, clean checkout build, public visibility and student number. Confirm deadline through official announcements. No evidence collected yet.
+
+## Phase 02 evidence
+Public repository and ignore rules exist; solution and source scaffold added. Buildability, real screenshots, translation functionality and final submission remain unchecked.
