@@ -8,7 +8,7 @@
 | 02 — Initialization | `chore/initialize-project` | Solution, projects, Git conventions, CI/test scaffold | Merged (PR #3) |
 | 03 — Core | `feat/core-domain` | Models, interfaces, input validator, language catalog | Merged (PR #4) |
 | 04 — API | `feat/translation-api` | Real async HTTP provider integration and fake HTTP tests | Merged (PR #5; `857ef72`) |
-| 05 — UI | `feat/translator-ui` | WinForms inputs, output, responsiveness, failures | Implemented; PR pending; manual UI acceptance pending |
+| 05 — UI | `feat/translator-ui` | WinForms inputs, output, responsiveness, failures | Implemented; PR #6 open; manual UI acceptance pending |
 | 06 — Optional enhancements | `feat/history-and-enhancements` | JSON history, TTS where supported | Not started |
 | 07 — Quality | `fix/quality-and-testing` | Error tests, security review, manual tests | Not started |
 | 08 — Submission | `docs/final-submission` | Genuine screenshots, README, evidence and checklist | Not started |
@@ -37,4 +37,4 @@ Core implementation is merged in PR #4. Phase 04 verified the documented 500-byt
 The Infrastructure adapter validates input and configured language codes, performs asynchronous HTTP requests, parses the observed response fields, and maps expected provider failures. Automated tests are deterministic. PR #5 is merged; its Windows CI passed. The adapter is wired into the Phase 05 WinForms workflow.
 
 ## Phase 05 status
-The WinForms form provides English/Turkish selectors, text input and output, UTF-8 byte feedback, validation and typed error messages, cancellation, input-change cancellation, stale-response protection, and an external-service privacy notice. A finite-timeout `HttpClient` and `MyMemoryTranslationService` are composed in `Program`. Deterministic App tests cover empty input, a network failure, cancellation on input edit, and stale-result rejection. Manual UI acceptance, live translation through the UI, offline demonstration, and screenshots remain pending.
+The WinForms form provides English/Turkish selectors, text input and output, UTF-8 byte feedback, validation and typed error messages, cancellation, input/close cancellation, stale-response protection, and an external-service privacy notice. A finite-timeout `HttpClient` and `MyMemoryTranslationService` are composed in `Program`. Deterministic App tests cover typing/empty input, a network failure, cancellation on input edit/close, and stale-result rejection. PR #6 is open; manual UI acceptance, live translation through the UI, offline demonstration, and screenshots remain pending.

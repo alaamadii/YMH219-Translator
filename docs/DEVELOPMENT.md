@@ -52,4 +52,6 @@ PR #4 merged. Added immutable request/language models, typed result/error, async
 - **Privacy:** no network call on typing; no request content, output, or request URI is logged or persisted. The privacy notice explains potential provider retention.
 - **Validation:** `dotnet restore Translator.slnx` passed; `dotnet build Translator.slnx --configuration Release --no-restore` passed with 0 warnings/errors; `dotnet test Translator.slnx --configuration Release --no-build` passed 42 tests (21 Core, 16 Infrastructure, 5 App), 0 failed/skipped. Manual UI/live-provider acceptance has not been performed.
 - **Limitations:** only `en|tr` has a recorded live smoke check; the UI also allows selecting the reverse direction, which has not been manually verified. Screenshots remain pending.
-- **PR:** to be recorded after opening; no merge performed.
+- **Commit:** `be8e25c` (implementation and phase documentation).
+- **PR:** [#6](https://github.com/alaamadii/YMH219-Translator/pull/6) — open against `main`; no merge performed.
+- **CI:** Windows `build-test` passed for implementation commit `be8e25c`: [run 48270473857](https://github.com/alaamadii/YMH219-Translator/actions/runs/48270473857).

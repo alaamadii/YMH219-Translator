@@ -85,3 +85,4 @@ Environment: Windows x64, .NET SDK 10.0.402.
 - `dotnet build Translator.slnx --configuration Release --no-restore` — passed; 0 warnings, 0 errors.
 - `dotnet test Translator.slnx --configuration Release --no-build` — passed; 42 tests total (21 Core, 16 Infrastructure, 5 App), 0 failed, 0 skipped.
 - Manual WinForms launch, live UI translation, visual responsiveness, offline demonstration, and screenshots — not performed; remain acceptance work.
+- PR #6 Windows `build-test` passed for implementation commit `be8e25c`: [run 48270473857](https://github.com/alaamadii/YMH219-Translator/actions/runs/48270473857).
