@@ -1,0 +1,29 @@
+# .NET / Visual Studio
+**/bin/
+**/obj/
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+TestResults/
+coverage/
+*.coverage
+*.coveragexml
+
+# Local/secret configuration
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+appsettings.Development.local.json
+secrets.json
+**/local-data/
+**/history.json
+
+# Windows / logs
+Thumbs.db
+Desktop.ini
+*.log

@@ -1,0 +1,49 @@
+# Software Requirements Specification
+
+## Source and status
+Derived from the three-page **Çok Dilli Sözlük ve Çeviri Uygulaması (API)** professor handout. Requirements below distinguish **Teacher required** from **Teacher optional** and **Engineering recommendation**. All are currently **Planned**, not implemented.
+
+## Functional requirements
+
+| ID | Priority | Requirement | Acceptance criteria | Planned implementation | Verification |
+|---|---|---|---|---|---|
+| FR-01 | Teacher required | Select source and target languages and enter text | WinForms provides controls and validates submitted request | MainForm + TranslationValidator | UI walkthrough, unit test |
+| FR-02 | Teacher required | Translate by asynchronous API request | Real response displayed; UI remains responsive while awaiting | ITranslationService + API client | Manual slow-response check, mocked client test |
+| FR-03 | Teacher required | Choose free/keyless or keyed translation API; document choice | README names provider, configuration, limitations | MyMemory candidate; confirm before implementation | README inspection |
+| FR-04 | Teacher required | Handle network or service failures without application exit | Offline, timeout, service errors show understandable messages; app remains open | Error mapping + UI feedback | Failure simulations |
+| FR-05 | Teacher required | Encapsulate translation in independent service class | Form does not perform HTTP and JSON parsing directly | MyMemoryTranslationService | Code review and unit tests |
+| FR-06 | Teacher scope note | Demonstrate offline error state | Offline attempt produces message and no crash | Translator error states | Manual test and screenshot |
+| FR-07 | Teacher scope note | Protect any API key | No key in source control; config ignored or securely supplied | Configuration policy | Secret review |
+| FR-08 | Teacher optional | Display translation history | User can view previous successful translations | HistoryForm + model | UI and tests |
+| FR-09 | Teacher optional | Save history to file | History remains after restart, and corrupted file handled | JsonHistoryRepository | Persistence test |
+| FR-10 | Teacher optional | Offer predefined language list | Supported language names and codes selectable | LanguageCatalog | Unit and UI tests |
+| FR-11 | Teacher optional | Read translated text aloud | Audible output when compatible local voice available; error otherwise | Windows TTS adapter | Manual hardware/voice test |
+| FR-12 | Engineering | Cancel in-flight requests | Cancel ends request safely, without stale result | CancellationTokenSource | Mocked delay test |
+| FR-13 | Engineering | Validate empty/overlong input | Invalid input blocked with explanation | TranslationValidator | Unit tests |
+| FR-14 | Engineering | Avoid concurrent request confusion | Repeated actions do not show an outdated result | UI state controller | Manual integration test |
+
+## Non-functional requirements
+- NFR-01: C#/.NET Windows Forms desktop app compatible with Windows; target .NET 10 subject to SDK/runtime verification.
+- NFR-02: UI must not block on network calls; no `.Result` or `.Wait()` on UI thread.
+- NFR-03: Use `System.Text.Json` and typed provider DTOs; validate provider payload.
+- NFR-04: Clear actionable errors for no internet, timeout, rate limits, rejected responses, invalid JSON and misconfiguration.
+- NFR-05: Avoid storing/transmitting submitted text beyond explicit translation and optional user-controlled local history.
+- NFR-06: Never log API credentials or submitted user text.
+- NFR-07: Source, README and at least two authentic screenshots present; meaningful commit history and `.gitignore` excluding `bin/`, `obj/`, `.vs/`.
+- NFR-08: Distinguish unit tests (no live service) from manually performed live API tests.
+- NFR-09: Design understandable enough for a short oral explanation and modification.
+
+## Traceability policy
+At implementation time update each row with real source file paths, test names, actual results and PR references. **No item above is presently verified.**
+
+## Acceptance walkthrough
+1. Enter English text; select a supported second language; translate using live provider; verify result is displayed.
+2. Use Arabic input and verify Unicode handling and readable UI.
+3. Use delayed fake HTTP response; ensure window remains responsive.
+4. Disconnect internet; verify clear error and program remains open.
+5. Simulate HTTP failures, invalid JSON and timeout.
+6. Confirm separate translation service class.
+7. Validate README, screenshots, `.gitignore`, commit history, and Classroom submission.
+
+## Delivery caveat
+The professor's PDF leaves **Son Teslim** blank; do not invent a date.

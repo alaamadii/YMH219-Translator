@@ -1,0 +1,24 @@
+# Development Roadmap
+
+> Status at planning PR: STEP 01 documentation prepared for review; no implementation stages started.
+
+| Step | Planned branch | Deliverables | Status |
+|---|---|---|---|
+| 01 — Planning & Documentation | `docs/project-planning` | Detailed Markdown plans, traceability, architecture | In review |
+| 02 — Initialization | `chore/initialize-project` | Solution, projects, Git conventions, CI/test scaffold | Not started |
+| 03 — Core | `feat/core-domain` | Models, interfaces, input validator, language catalog | Not started |
+| 04 — API | `feat/translation-api` | Real async HTTP provider integration and fake HTTP tests | Not started |
+| 05 — UI | `feat/translator-ui` | WinForms inputs, output, responsiveness, failures | Not started |
+| 06 — Optional enhancements | `feat/history-and-enhancements` | JSON history, TTS where supported | Not started |
+| 07 — Quality | `fix/quality-and-testing` | Error tests, security review, manual tests | Not started |
+| 08 — Submission | `docs/final-submission` | Genuine screenshots, README, evidence and checklist | Not started |
+
+## Dependencies
+- STEP 02 requires STEP 01 review and verified SDK.
+- STEP 04 requires validated provider API contract, language support and service terms.
+- STEP 05 requires API/Core integration.
+- Optional history/TTS must not delay mandatory assignment functionality.
+- Submission only after actual test execution and real screenshots.
+
+## Workflow
+One feature branch/PR at a time, no direct writes to main after initialization, and no merging without explicit user approval. Update DEVELOPMENT.md, DECISIONS.md, REQUIREMENTS.md and TESTING.md on each phase.
