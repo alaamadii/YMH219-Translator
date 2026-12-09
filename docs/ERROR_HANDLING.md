@@ -2,8 +2,8 @@
 
 | Scenario | Detection | UI behavior | Recovery |
 |---|---|---|---|
-| Empty/whitespace text | Validator | Explain text is required | Edit source text |
-| Unsupported language code | Validator/provider | Explain unsupported pair | Choose valid languages |
+| Empty/whitespace text | `TranslationValidator` | “Enter text to translate.”; no request sent | Edit source text |
+| Unsupported language code | Validator/provider | Explain unsupported selection | Choose valid languages |
 | Offline/DNS/network error | `HttpRequestException` and connection context | Clear no-connection/service error | Restore network and retry |
 | Timeout | Timeout/cancellation distinction | Timeout notification | Retry later |
 | User cancel | User cancellation token | Cancelled status | Try again |
@@ -26,4 +26,4 @@
 - Automated error tests should use deterministic fake HTTP responses.
 
 ## Exception mapping
-Implemented in `MyMemoryTranslationService`: caller cancellation maps to `Cancelled`; a finite `HttpClient` timeout maps to `Timeout`; `HttpRequestException` and response-stream `IOException` map to `Network`; HTTP 429 maps to `RateLimited`; other unsuccessful HTTP responses and non-200 provider statuses map to `ProviderRejected`; malformed JSON and missing/blank translated text map to `InvalidResponse`. Invalid requests map to `Validation` before HTTP is sent. The adapter does not swallow unexpected exceptions or log private payloads. User-facing messages and UI recovery remain Phase 05 work.
+Implemented in `MyMemoryTranslationService`: caller cancellation maps to `Cancelled`; a finite `HttpClient` timeout maps to `Timeout`; `HttpRequestException` and response-stream `IOException` map to `Network`; HTTP 429 maps to `RateLimited`; other unsuccessful HTTP responses and non-200 provider statuses map to `ProviderRejected`; malformed JSON and missing/blank translated text map to `InvalidResponse`. Invalid requests map to `Validation` before HTTP is sent. `MainForm` presents human-readable messages for every typed error, preserves the source text on failure, and clears stale output. Manual verification of these messages in the running UI remains pending.

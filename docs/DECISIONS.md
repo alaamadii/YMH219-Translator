@@ -1,9 +1,9 @@
 # Architecture Decision Records
 
-> Decisions listed here are **proposed** in planning and must be validated as implementation progresses.
+> Each decision records whether it is proposed, accepted, or implemented; update its status as the project evolves.
 
 ## ADR-001 — Layered desktop architecture
-- **Status:** Proposed
+- **Status:** Accepted
 - **Context:** UI must not own API concerns; tests should not require a running window.
 - **Options:** all-in-one Form, layered App/Core/Infrastructure, heavy Clean Architecture.
 - **Choice:** light three-project boundary with tests.
@@ -31,7 +31,7 @@
 - **Consequences:** corruption, privacy and deletion paths require explicit handling.
 
 ## ADR-005 — Windows Forms with .NET 10
-- **Status:** Proposed
+- **Status:** Accepted and implemented
 - **Context:** C# WinForms mandated; team convention is .NET 10.
 - **Options:** framework versions supported by environment.
 - **Choice:** use .NET 10 if SDK and dependencies check out.
@@ -44,13 +44,15 @@
 - **Consequences:** documents must be revised on every PR.
 
 ## ADR-007 — Request ownership
-Proposed: one active request per form with cancellation and generation checks. Concurrent requests rejected for initial UI because stale results complicate behavior.
+- **Status:** Accepted and implemented
+- **Choice:** one current request owns the form output. The form disables Translate while it is active, cancels when inputs change or the window closes, and uses a monotonically increasing request version to discard stale completions. Input controls remain editable while waiting; window close is deferred until the cancelled call finishes.
+- **Consequences:** an input edit cancels the previous request and permits a newer one while the cancelled operation winds down; only the newest request can update output or status.
 
 ## ADR-008 — Provider limits
 Accepted: enforce the official 500 UTF-8-byte limit for `q`; do not substitute character count. The official page reports 5,000 characters/day for anonymous usage and 50,000 characters/day with a valid email. No email or retry mechanism is configured. Add boundary tests and recheck terms if provider usage changes.
 
 ## ADR-009 — Initialization configuration
-Selected SLNX and .NET 10 baseline with latestFeature roll-forward to allow installed stable 10.0 feature bands. Shared props enable nullable, implicit usings and deterministic builds. Windows targeting enabled for compilation on other hosts; execution remains Windows-only. Windows CI is the verification path because local SDK is unavailable. Package compatibility remains pending. Standard Program/MainForm startup avoids unnecessary DI.
+Selected SLNX and .NET 10 baseline with latestFeature roll-forward to allow installed stable 10.0 feature bands. Shared props enable nullable, implicit usings and deterministic builds. Windows targeting enabled for compilation on other hosts; execution remains Windows-only. Local Windows validation uses SDK 10.0.402. Standard Program/MainForm startup composes one reusable finite-timeout HttpClient, LanguageCatalog and service without adding a DI framework.
 
 ## ADR-010 — Provider-independent validation
 Inject supported languages and positive UTF-8 byte limit rather than hardcode unverified provider values. Reject identical languages, malformed Unicode and whitespace-only text. Preserve source text exactly, including whitespace for byte counting. Case-insensitive trimmed code lookup; callers use canonical catalog codes for provider requests. Typed result factories prevent successful blank text and failures carrying translations. Alternative: provider-specific constants in Core; rejected to preserve independence.

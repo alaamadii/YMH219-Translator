@@ -1,7 +1,7 @@
 # Security and Privacy Plan
 
 ## Data flow
-The API adapter transmits source text and selected language codes to MyMemory over HTTPS only when `TranslateAsync` is called. The current WinForms UI is not wired to the adapter yet. Translation content may be personal or sensitive; users must avoid submitting confidential material.
+The WinForms application sends source text and selected language codes to MyMemory over HTTPS only after the user selects **Translate**. Typing, selecting languages, swapping languages, and clearing do not initiate network requests. Translation content may be personal or sensitive; users must avoid submitting confidential material.
 
 ## Threat considerations
 - Accidental disclosure through logs, GitHub issues, screenshots or error traces.
@@ -16,6 +16,7 @@ MyMemory's [terms and conditions](https://mymemory.translated.net/terms-and-cond
 ## Controls
 - Use the HTTPS endpoint documented by the selected provider.
 - Do not include source text in logs and telemetry; the adapter does not log URIs or response bodies.
+- Display a persistent UI notice that submitted text is sent to MyMemory and may be retained; do not submit sensitive content.
 - Keep API credentials out of source code, `.gitignore` and screenshots; use environment or untracked local config when required.
 - Treat provider response strictly as data; display text safely, no execution or arbitrary file paths.
 - Bound input size; avoid endless retries.
@@ -30,4 +31,4 @@ No end-to-end confidentiality or guaranteed translation accuracy is claimed. Pro
 Check `.gitignore`, commit history, screenshots and README for leaked keys, private translation text or false claims.
 
 ## Data inventory and review
-Source text and pair: HTTPS only on explicit service invocation, never logged by the adapter. Output: returned to the caller; local history is not implemented. Credentials: none. Diagnostics: typed error categories only, never URI/query/body. UI consent/disclosure and confirmation that no request occurs while typing remain Phase 05 acceptance work.
+Source text and pair: HTTPS only on explicit Translate action, never logged by the adapter or UI. Output: displayed in the current form session and not persisted. Credentials: none. Diagnostics: typed error categories only, never URI/query/body. A visible notice discloses provider transmission and possible retention. Manual inspection of the full UI flow remains pending.

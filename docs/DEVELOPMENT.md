@@ -39,6 +39,17 @@ PR #4 merged. Added immutable request/language models, typed result/error, async
 - **Validation:** `dotnet restore Translator.slnx` passed; `dotnet build Translator.slnx --configuration Release --no-restore` passed with 0 warnings/errors; `dotnet test Translator.slnx --configuration Release --no-build` passed 37 tests (21 Core, 16 Infrastructure). The targeted Infrastructure test command passed 16 tests. See TESTING.md.
 - **Privacy:** No credentials, source text, translated text, request URI or response body are logged. Automated tests do not contact MyMemory.
 - **Commit:** `5b9f512`
-- **PR:** [#5](https://github.com/alaamadii/YMH219-Translator/pull/5) — open, not merged.
+- **PR:** [#5](https://github.com/alaamadii/YMH219-Translator/pull/5) — merged into `main` (`857ef72`).
 - **CI:** Windows .NET CI passed for commit `5b9f512`: [run 48246688432](https://github.com/alaamadii/YMH219-Translator/actions/runs/48246688432).
-- **Next:** Phase 05 must wire the service to WinForms and expose only provider-verified language pairs.
+- **Next:** Phase 05 wires the service into WinForms; only configured English/Turkish codes are exposed, with just `en|tr` manually smoke-tested.
+
+## 2026-12-09 — Phase 05: WinForms translation workflow
+- **Branch:** `feat/translator-ui`
+- **Base:** latest fetched `origin/main`, including merged PR #5 (`857ef72`).
+- **Scope:** compose the existing `ITranslationService` in `Program`, configure only English/Turkish, implement the WinForms translation workflow, and test UI orchestration with a fake service.
+- **Files:** `src/Translator.App/Program.cs`, `src/Translator.App/Forms/MainForm.cs`, `MainForm.Designer.cs`, App test project, `Translator.slnx`, and phase/UI documentation.
+- **Behavior:** explicit translate action, request validation, UTF-8 byte counter, persistent MyMemory retention notice, async progress, cancel, input-change cancellation, and generation checks that discard stale results. HTTP and JSON remain in Infrastructure.
+- **Privacy:** no network call on typing; no request content, output, or request URI is logged or persisted. The privacy notice explains potential provider retention.
+- **Validation:** `dotnet restore Translator.slnx` passed; `dotnet build Translator.slnx --configuration Release --no-restore` passed with 0 warnings/errors; `dotnet test Translator.slnx --configuration Release --no-build` passed 42 tests (21 Core, 16 Infrastructure, 5 App), 0 failed/skipped. Manual UI/live-provider acceptance has not been performed.
+- **Limitations:** only `en|tr` has a recorded live smoke check; the UI also allows selecting the reverse direction, which has not been manually verified. Screenshots remain pending.
+- **PR:** to be recorded after opening; no merge performed.

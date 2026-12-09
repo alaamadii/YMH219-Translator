@@ -1,9 +1,9 @@
-# User Guide (Planned)
+# User Guide
 
-> Not yet executable. Replace this guide with verified instructions/screenshots after implementation.
+> Phase 05 UI implementation is in place. Manual live UI acceptance and screenshots have not yet been completed.
 
 ## Prerequisites
-Windows machine, compatible installed .NET runtime (target .NET 10 pending confirmation), and network access to the configured translation service.
+Windows machine with the .NET 10 runtime and network access for live translations.
 
 ## Expected workflow
 1. Open the Translator desktop application.
@@ -12,10 +12,10 @@ Windows machine, compatible installed .NET runtime (target .NET 10 pending confi
 4. Type the text to translate.
 5. Press **Translate**.
 6. Read the translated result or friendly error message.
-7. Optionally copy output, reverse languages, or view history when features exist.
+7. Use **Cancel** to cancel an active request, **Swap** to reverse the selected languages, or **Clear** to reset the form.
 
 ## Offline behavior
-The application must not crash. It should explain the network/service problem and retain user text.
+The app displays a network/service error and retains source text. Automated tests cover the error status; a manual offline UI demonstration is still pending.
 
 ## Optional history
 When implemented, history should be user-controlled, stored locally and have deletion behavior. Do not mistake history for a professor-mandated feature.
@@ -24,10 +24,10 @@ When implemented, history should be user-controlled, stored locally and have del
 Texts submitted for translation are sent to a third-party provider. Avoid entering confidential or identifying information.
 
 ## Installation, screenshots and troubleshooting
-Precise build/start steps and authentic screenshots will be added in implementation PRs. Consult [TROUBLESHOOTING.md](TROUBLESHOOTING.md) once verified.
+From the repository root, run `dotnet run --project src/Translator.App` on Windows with .NET 10 installed. The app uses MyMemory; the UI warns that submitted text may be retained. No genuine application screenshots have been recorded yet. Consult [TROUBLESHOOTING.md](TROUBLESHOOTING.md) for provider and setup limitations.
 
-## Planned setup and example
-After initialization clone repository, check dotnet --info, restore/build, then run `dotnet run --project src/Translator.App`. These commands are not verified yet. Select English/Turkish, enter Hello, Translate, then Copy. Cancel slow requests; reconnect and retry offline errors. Optional history and speech instructions become final after implementation.
+## Setup and example
+Run `dotnet restore Translator.slnx`, `dotnet build Translator.slnx --configuration Release`, `dotnet test Translator.slnx --configuration Release`, then `dotnet run --project src/Translator.App`. Select English and Turkish, enter a single paragraph of at most 500 UTF-8 bytes, and select **Translate**. Only the `en|tr` direction has a recorded live smoke check. Optional history and speech are not implemented.
 
-## Phase 02 setup
-On Windows with stable .NET 10 SDK, clone repository and run dotnet restore Translator.slnx, dotnet build Translator.slnx -c Release, dotnet test Translator.slnx -c Release, and dotnet run --project src/Translator.App. Only initialization shell is expected. Commands and GUI launch remain unverified locally.
+## Validation status
+Release build and automated tests run locally on Windows with .NET SDK 10.0.402; exact command results are listed in [TESTING.md](TESTING.md). Manual visual/UI verification and screenshots remain outstanding.
