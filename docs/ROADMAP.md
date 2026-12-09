@@ -5,8 +5,8 @@
 | Step | Planned branch | Deliverables | Status |
 |---|---|---|---|
 | 01 — Planning & Documentation | `docs/project-planning` | Detailed Markdown plans, traceability, architecture | Completed (PR #1 merged) |
-| 02 — Initialization | `chore/initialize-project` | Solution, projects, Git conventions, CI/test scaffold | Not started |
-| 03 — Core | `feat/core-domain` | Models, interfaces, input validator, language catalog | Not started |
+| 02 — Initialization | `chore/initialize-project` | Solution, projects, Git conventions, CI/test scaffold | Merged; PR CI passed |
+| 03 — Core | `feat/core-domain` | Models, interfaces, input validator, language catalog | In review; CI pending |
 | 04 — API | `feat/translation-api` | Real async HTTP provider integration and fake HTTP tests | Not started |
 | 05 — UI | `feat/translator-ui` | WinForms inputs, output, responsiveness, failures | Not started |
 | 06 — Optional enhancements | `feat/history-and-enhancements` | JSON history, TTS where supported | Not started |
@@ -28,3 +28,6 @@ One feature branch/PR at a time, no direct writes to main after initialization, 
 
 ## Phase 02 status
 Scaffold prepared on feature branch; verification pending Windows CI. Phase 03 and later not started. Do not mark Phase 02 fully complete until restore, build and tests pass.
+
+## Phase 03 status
+Phase 02 merged and PR CI successful. Phase 03 core implementation on feature branch, awaiting CI and review. Phase 04 must verify provider languages and byte limit before configuring catalog/validator.

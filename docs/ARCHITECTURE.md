@@ -117,3 +117,6 @@ Program.cs constructs one reusable HttpClient, provider adapter, validator and M
 
 ## Phase 02 scaffold
 Translator.slnx contains App (net10.0-windows), Core and Infrastructure (net10.0), and two net10.0 xUnit projects. App references Core and Infrastructure; Infrastructure references Core. Tests reference their respective libraries. Program initializes WinForms and runs MainForm. Assembly markers support smoke checks; no domain or API logic exists. Compilation pending CI.
+
+## Phase 03 Core implementation
+Models/Language.cs, TranslationRequest.cs, TranslationResult.cs, TranslationError.cs; Interfaces/ITranslationService.cs; Services/LanguageCatalog.cs; Validation/TranslationValidator.cs and ValidationIssue.cs. Core remains independent. Catalog and validator require configuration supplied by future composition root. No HTTP or UI dependencies added.

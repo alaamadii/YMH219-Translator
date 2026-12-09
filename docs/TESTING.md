@@ -59,3 +59,6 @@ On Windows build Release, launch, translate non-sensitive text, resize during de
 
 ## Phase 02 smoke tests
 Two tests per library check assembly identity and absence of forbidden assembly references (four planned executions). These are not translation tests; assembly metadata checks do not replace inspection of project references. Run dotnet restore Translator.slnx, dotnet build Translator.slnx -c Release --no-restore, dotnet test Translator.slnx -c Release --no-build. Actual counts/results pending CI; no local execution.
+
+## Phase 03 tests
+DomainTests adds 19 deterministic test cases (including theory rows) for validation, catalog, result invariants and request privacy. Existing four architecture cases remain. Expected total 23; actual discovery and execution pending CI. Phase 02 PR CI succeeded: https://github.com/alaamadii/YMH219-Translator/actions/runs/48240308133. No live API or local dotnet execution.

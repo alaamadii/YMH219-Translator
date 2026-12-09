@@ -51,3 +51,6 @@ No authentic application screenshots exist yet. At least **two real screenshots*
 
 ## Phase 02 — Initialization update
 The five-project .NET 10 solution and minimal Windows Forms shell are now scaffolded on the initialization branch. Earlier planning descriptions are historical; translation features remain unimplemented. On Windows with .NET 10 SDK: `dotnet restore Translator.slnx`, `dotnet build Translator.slnx -c Release`, `dotnet test Translator.slnx -c Release`, `dotnet run --project src/Translator.App`. Local SDK unavailable; Windows CI verification and manual GUI launch pending. See docs/DEVELOPMENT.md.
+
+## Phase 03 — Core domain update
+Core now defines translation models, asynchronous service contract, configurable language catalog and UTF-8 input validation. Domain tests use synthetic language fixtures; actual provider support and limits are pending Phase 04. No real translation or UI functionality yet. CI verification pending.

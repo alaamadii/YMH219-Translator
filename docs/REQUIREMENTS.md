@@ -53,3 +53,6 @@ FR-01/13: blank or invalid input sends zero requests (TC-02/03). FR-02: delayed 
 
 ## Phase 02 traceability
 Solution, project boundaries, startup shell and CI configuration added. Buildability and test execution pending CI. No functional translation requirement is implemented or verified.
+
+## Phase 03 traceability
+FR-01/10/13: Core/Models, Services/LanguageCatalog.cs and Validation/TranslationValidator.cs implement input contracts and validation; DomainTests covers blank, unsupported, same-language, Unicode and byte boundaries. FR-02/05: Interfaces/ITranslationService.cs defines async cancellation contract only. FR-04: typed error categories defined, actual error mapping pending. UI, provider and actual execution remain unverified.

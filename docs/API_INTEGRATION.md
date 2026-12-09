@@ -47,3 +47,6 @@ Illustrative request: GET /get?q=Hello%20world&langpair=en%7Ctr. Encode each par
 
 ## Verification gate
 Consult https://mymemory.translated.net/doc/spec.php before implementation; record checked date, supported pairs, UTF-8 byte limit, quota, attribution, terms and privacy. Do not guess limits. Use non-sensitive input for live smoke test.
+
+## Phase 03 integration boundary
+ITranslationService returns Task<TranslationResult> and accepts CancellationToken. Phase 04 must supply verified language codes and UTF-8 byte limit, canonicalize codes before encoding, validate requests before HTTP, and map provider failures to TranslationError. No provider verification or network calls performed in Phase 03.
