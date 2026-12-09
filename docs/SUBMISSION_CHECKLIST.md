@@ -17,8 +17,8 @@ Teacher handout: **Çok Dilli Sözlük ve Çeviri Uygulaması (API)**. This rema
 - [ ] Buildable and runnable C# WinForms source code
 - [ ] `.gitignore` excludes `bin/`, `obj/`, `.vs/` and secrets
 - [ ] README includes purpose, technologies/NuGet, setup, usage, features, limitations
-- [ ] README contains **at least two genuine app screenshots**
-- [ ] README contains student's full name and student number (do not invent number)
+- [x] README contains **at least two genuine app screenshots**
+- [ ] README contains student's full name and student number (do not invent number) — name is present; student number omitted at the author's request.
 - [ ] Meaningful commit history
 - [ ] Attempted application setup on another machine
 - [ ] GitHub profile URL submitted in Google Classroom
@@ -37,7 +37,7 @@ Link each implemented required feature to a source path, manual/automated test r
 The attached professor handout leaves `Son Teslim` blank. Confirm via Classroom/course updates; do not assume a date.
 
 ## Evidence plan
-Map mandatory requirements to source paths and actual test results. Capture docs/screenshots/01-successful-translation.png and 02-offline-error.png from running app. Verify README links, clean checkout build, public visibility and student number. Confirm deadline through official announcements. No evidence collected yet.
+Map mandatory requirements to source paths and actual test results. Two user-provided screenshots under `docs/images/` are linked from README; they show a sample translation and the ready state. A separate user-authorized live `Hello` / `en|tr` UI check is recorded in TESTING.md; neither item proves offline behavior. Complete the remaining manual acceptance walkthrough, verify README links and a clean checkout build, and confirm the deadline through official announcements. Student number remains omitted at the author's request; supply it only if the course requires it.
 
 ## Phase 02 evidence
-Public repository and ignore rules exist; solution and source scaffold added. Buildability, real screenshots, translation functionality and final submission remain unchecked.
+Public repository and ignore rules exist; solution and source scaffold added. Buildability, translation functionality, and final submission acceptance remain unchecked pending the remaining manual evidence.

@@ -1,6 +1,6 @@
 # Development Roadmap
 
-> Current status: Phases 01–06 are merged. Phase 07 focused quality checks are implemented and pass locally; full manual acceptance remains pending.
+> Current status: Phases 01–07 are merged, and Phase 07 Windows CI passed. Phase 08 is preparing submission evidence; full manual acceptance remains pending.
 
 | Step | Planned branch | Deliverables | Status |
 |---|---|---|---|
@@ -10,8 +10,8 @@
 | 04 — API | `feat/translation-api` | Real async HTTP provider integration and fake HTTP tests | Merged (PR #5; `857ef72`) |
 | 05 — UI | `feat/translator-ui` | WinForms inputs, output, responsiveness, failures | Merged (PR #6); manual UI acceptance pending |
 | 06 — Optional enhancements | `feat/history-and-enhancements` | Explicit local JSON history, Windows TTS where supported | Merged (PR #7); manual UI/voice acceptance pending |
-| 07 — Quality | `fix/quality-and-testing` | Error tests, security review, manual tests | PR #8 open; focused tests and privacy review complete; limited UI validation; full acceptance pending |
-| 08 — Submission | `docs/final-submission` | Genuine screenshots, README, evidence and checklist | Not started |
+| 07 — Quality | `fix/quality-and-testing` | Error tests, security review, manual tests | Merged (PR #8); Windows CI passed; full manual acceptance pending |
+| 08 — Submission | `docs/final-submission` | Genuine screenshots, README, evidence and checklist | In progress; two screenshots linked; manual acceptance and checklist items pending |
 
 ## Dependencies
 - STEP 02 requires STEP 01 review and verified SDK.
@@ -43,4 +43,7 @@ The WinForms form provides English/Turkish selectors, text input and output, UTF
 `feat/history-and-enhancements` adds explicit-only history saves, a LocalAppData versioned JSON repository, history viewing and confirmed deletion, and local Windows speech through the verified `System.Speech` package. Save refuses to overwrite malformed, unsupported, or interrupted history data; clear history is the explicit delete/recovery path. Speech selects an installed voice with the same language code family as the translation target and reports missing/unavailable voices. Deterministic tests use temporary directories and fake services; they do not depend on network, audio hardware, or installed voices. `dotnet restore Translator.slnx` passed, Release build passed with 0 warnings/errors, and Release tests passed 52 tests (21 Core, 22 Infrastructure, 9 App). This environment lists an enabled `en-US` voice and no Turkish voice; audio playback and app-level voice behavior have not been manually tested. [PR #7](https://github.com/alaamadii/YMH219-Translator/pull/7) is merged into `main`; manual UI/history/speech acceptance and screenshots remain outstanding.
 
 ## Phase 07 status
-The `fix/quality-and-testing` branch adds deterministic coverage for response-body I/O failures mapping to `Network` and for UI feedback for timeout, rate limit, provider rejection, invalid response, and unexpected typed errors. A code review checked production projects for logging of submitted/translated text, request URIs, and credentials; no such logging or credentials were found. Release validation passed with 58 tests (21 Core, 23 Infrastructure, 14 App), 0 failed or skipped, and a build with 0 warnings/errors. A local UI check confirmed empty-input validation without sending a request. [PR #8](https://github.com/alaamadii/YMH219-Translator/pull/8) is open against `main`. Live provider, full translation workflow, offline demonstration, history restart/corruption walkthrough, speech playback, and screenshots remain pending. See [TESTING.md](TESTING.md).
+The `fix/quality-and-testing` branch adds deterministic coverage for response-body I/O failures mapping to `Network` and for UI feedback for timeout, rate limit, provider rejection, invalid response, and unexpected typed errors. A code review checked production projects for logging of submitted/translated text, request URIs, and credentials; no such logging or credentials were found. Release validation passed with 58 tests (21 Core, 23 Infrastructure, 14 App), 0 failed or skipped, and a build with 0 warnings/errors. A local UI check confirmed empty-input validation without sending a request. [PR #8](https://github.com/alaamadii/YMH219-Translator/pull/8) is merged into `main`; its Windows `build-test` check passed. Live provider, full translation workflow, offline demonstration, history restart/corruption walkthrough, and speech playback remain pending. Screenshots are now present; see [TESTING.md](TESTING.md).
+
+## Phase 08 status
+The `docs/final-submission` branch is based on `origin/main` at `1085999`, including merged PR #8. Two user-provided application screenshots in `docs/images/` are linked in README. One user-authorized live UI request using generic `Hello` for `en|tr` displayed a response on 2026-12-09; this does not verify other pairs or repeatability. The author requested that the student number be omitted, so the corresponding checklist item remains unchecked. Offline demonstration, responsiveness/cancellation, history restart/corruption walkthrough, speech playback, and other acceptance checks remain pending.

@@ -1,7 +1,7 @@
 # Software Requirements Specification
 
 ## Source and status
-Derived from the three-page **Çok Dilli Sözlük ve Çeviri Uygulaması (API)** professor handout. Requirements below distinguish **Teacher required** from **Teacher optional** and **Engineering recommendation**. Translation, UI, local history, and speech integrations are implemented on their respective phases; Phase 07 adds focused error tests and privacy review. Manual end-to-end UI acceptance is still pending. Phase-specific evidence below must not be read as complete assignment acceptance.
+Derived from the three-page **Çok Dilli Sözlük ve Çeviri Uygulaması (API)** professor handout. Requirements below distinguish **Teacher required** from **Teacher optional** and **Engineering recommendation**. Translation, UI, local history, and speech integrations are implemented on their respective phases; Phase 07 quality work is merged. Phase 08 has linked two genuine screenshots, but manual end-to-end UI acceptance remains pending. Phase-specific evidence below must not be read as complete assignment acceptance.
 
 ## Functional requirements
 
@@ -86,5 +86,11 @@ PR #4 merged Core models, `ITranslationService`, typed errors, configurable `Lan
 - Error handling: `MyMemoryTranslationServiceTests.TranslateAsync_MapsResponseBodyReadFailure` verifies a response-body `IOException` becomes a typed network failure with no translation. `MainFormTests.TypedProviderErrorsShowActionableFeedback` verifies understandable status for timeout, rate limit, provider rejection, invalid response, and unexpected typed errors.
 - Privacy review: production source inspection found no logging of submitted/translated text, request URIs, or credentials. This is a focused code review, not a penetration test or provider audit. Local history remains plaintext and user-controlled.
 - Release checks passed: 58 tests (21 Core, 23 Infrastructure, 14 App), 0 failed/skipped; build had 0 warnings/errors.
-- Manual UI evidence is limited to empty-input validation; no live provider check was used as Phase 07 validation. Offline behavior, responsive slow/cancel flows, history restart/corruption UI, audio playback, and screenshots remain pending.
-- [PR #8](https://github.com/alaamadii/YMH219-Translator/pull/8) is open against `main`; Phase 07 CI was not checked.
+- Manual UI evidence is limited to empty-input validation; no live provider check was used as Phase 07 validation. Offline behavior, responsive slow/cancel flows, history restart/corruption UI, and audio playback remain pending. Screenshots pending at Phase 07 close were added in Phase 08.
+- [PR #8](https://github.com/alaamadii/YMH219-Translator/pull/8) is merged into `main`; its Windows `build-test` check passed.
+
+## Phase 08 traceability
+- NFR-07 screenshot evidence: two user-provided application screenshots are stored in `docs/images/` and embedded in README. They show a sample translation and the ready state; they are not treated as fresh live-provider test evidence.
+- Author identity: README names Alaa Madi. The student number is omitted at the author's request; the checklist item remains incomplete if required by the course.
+- One user-authorized live UI request using generic `Hello` for `en|tr` displayed a response on 2026-12-09. This single check does not verify the reverse direction or repeatability. Offline behavior, responsiveness/cancellation, history restart/corruption, and actual speech playback remain pending.
+- Phase 08 local restore passed; an isolated-output Release build passed with 0 warnings/errors; Release tests passed 58 (21 Core, 23 Infrastructure, 14 App), 0 failed/skipped. The standard-output build initially encountered locked files because the app was left open; see TESTING.md.

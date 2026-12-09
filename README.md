@@ -3,7 +3,7 @@
 **Course:** Nesne Tabanlı Programlama (YMH 219) — Fırat University  
 **Assignment:** Çok Dilli Sözlük ve Çeviri Uygulaması (API)  
 **Student:** Alaa Madi  
-**Status:** Translation, optional user-controlled history, and local speech integrations are implemented. Phase 07 adds focused error-path tests and privacy review; full manual acceptance and final submission evidence remain pending.
+**Status:** Translation, optional user-controlled history, and local speech integrations are implemented. Phase 07 is merged; Phase 08 has added screenshot evidence, while full manual acceptance remains pending.
 
 ## Project objective
 Build a C#/.NET Windows Forms desktop application that translates user-entered text between selected languages through a real translation web API. The assignment focuses on `HttpClient`, `async/await`, JSON parsing with `System.Text.Json`, UI responsiveness, service encapsulation, and recoverable network errors.
@@ -11,7 +11,7 @@ Build a C#/.NET Windows Forms desktop application that translates user-entered t
 ## Feature status
 - **Implemented:** Core translation contracts and validation; asynchronous MyMemory adapter; WinForms language selection, translation, cancellation and error feedback; optional explicit local history save/view/delete; local Windows text-to-speech for a compatible installed voice.
 - **Verified automatically:** Release build and 58 deterministic Core, Infrastructure, and App tests. Automated tests use fixed data and fakes; they do not call MyMemory, require audio hardware, or depend on an installed voice.
-- **Manual acceptance pending:** Exercise the WinForms UI, live translation, history across app restarts, corrupt-file recovery, and speech playback; verify offline behavior and responsiveness; capture genuine screenshots.
+- **Manual acceptance pending:** Complete the UI walkthrough for offline behavior, responsiveness/cancellation, history across app restarts and corrupt-file recovery, and speech playback.
 
 ## Technology
 C#, .NET 10, Windows Forms, `HttpClient`, `System.Text.Json`, MyMemory, `System.Speech` 11.0.1, xUnit, and Windows GitHub Actions. The local development environment has .NET SDK 10.0.402. See [API integration](docs/API_INTEGRATION.md) and [technology stack](docs/TECH_STACK.md) for verified scope and limitations.
@@ -51,17 +51,21 @@ MyMemory's terms state that submitted segments are collected and stored long-ter
 History is separately user-controlled: it contains source and translated text only after **Save translation** is selected, stays under LocalAppData, and can be deleted in the History window. Speech uses installed local Windows voices and does not transmit text.
 
 ## Screenshots
-No authentic application screenshots exist yet. At least **two real screenshots** must be added before submission.
+Two genuine application screenshots were provided and are included below. They are visual evidence only; they do not establish that a live provider request was performed as part of Phase 08.
+
+![Translator showing a sample translation](docs/images/%D9%84%D9%82%D8%B7%D8%A9%20%D8%B4%D8%A7%D8%B4%D8%A9%202026-12-09%20191623.png)
+
+![Translator in its ready state](docs/images/%D9%84%D9%82%D8%B7%D8%A9%20%D8%B4%D8%A7%D8%B4%D8%A9%202026-12-09%20191635.png)
 
 ## Known limitations
-- Only the `en|tr` provider pair has a recorded live smoke check. The UI also offers Turkish-to-English; that direction is not manually provider-verified.
-- Manual UI acceptance, live translation through the UI, offline demonstration, history restart/corruption walkthrough, speech playback, and screenshots remain outstanding.
+- One user-authorized live UI check on 2026-12-09 used generic text for English-to-Turkish and displayed a response. Only this one request and pair are verified; the UI also offers Turkish-to-English, which remains unverified.
+- Offline demonstration, responsiveness/cancellation, history restart/corruption walkthrough, speech playback, and full manual acceptance remain outstanding.
 - On the development machine, speech-voice enumeration found an enabled English (`en-US`) voice and no Turkish voice; audio playback was not tested. Voice availability varies by Windows installation.
 - The MyMemory response schema beyond the fields consumed, quota-specific response behavior, and service availability are not guaranteed. The documented anonymous usage limit is 5,000 characters/day and may change.
 - The assignment PDF does not specify a submission date.
 
 ## Author
-**Alaa Madi** — student number **to be added by the student** before final submission.
+**Alaa Madi**
 
 ## Development status
-Phases 01–06 are merged, including optional history and local speech in [PR #7](https://github.com/alaamadii/YMH219-Translator/pull/7). Phase 07 quality work is in [PR #8](https://github.com/alaamadii/YMH219-Translator/pull/8); focused automated checks pass, while full manual acceptance remains pending. See [docs/ROADMAP.md](docs/ROADMAP.md) and [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for evidence and outstanding acceptance work.
+Phases 01–07 are merged, including Phase 07 quality work in [PR #8](https://github.com/alaamadii/YMH219-Translator/pull/8), whose Windows CI passed. Phase 08 final-submission preparation is on `docs/final-submission`. The author requested that the student number be omitted; other manual acceptance remains pending. See [docs/ROADMAP.md](docs/ROADMAP.md) and [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for evidence and outstanding work.

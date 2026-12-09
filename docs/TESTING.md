@@ -1,6 +1,6 @@
 # Testing Strategy and Evidence
 
-> **Phase 07 status:** Release build and all 58 deterministic Core, Infrastructure, and App tests pass locally. A limited empty-input UI check passed; full WinForms, history, live UI/provider, and actual speech playback acceptance remain pending.
+> **Phase 08 status:** Phase 07's Release build and 58 deterministic tests passed, and PR #8's Windows CI passed. Two user-provided application screenshots are now linked in README. Full WinForms, history, live UI/provider, and actual speech playback acceptance remain pending.
 
 ## Layers
 - Unit tests for request validation, mapping of error states, language catalog, UI-independent logic.
@@ -58,7 +58,7 @@ Mandatory functional scenarios completed, actual test evidence recorded, two gen
 On 2026-12-09, one non-sensitive `Hello` request for `en|tr` returned HTTP 200 and a non-empty `responseData.translatedText`. This was a separate live provider check, not an automated test. It does not verify other language pairs, long-term availability, quota-error behavior, or UI integration.
 
 ## Manual UI acceptance
-Still pending: build and launch the integrated WinForms app, test responsiveness/cancellation/offline behavior, record OS/SDK/date and actual results, and capture genuine success/error screenshots. CI and automated tests must remain independent of provider uptime.
+One user-authorized live UI request using generic `Hello` for `en|tr` displayed a response on 2026-12-09; this is a single sample, not verification of other pairs or repeatability. Still pending: complete the integrated WinForms walkthrough, test responsiveness/cancellation, verify offline feedback without changing network settings, and record remaining outcomes. Two user-provided screenshots are linked in README; they are visual evidence, not proof of the live check. CI and automated tests must remain independent of provider uptime.
 
 ## Phase 02 smoke tests
 The Core and Infrastructure architecture suites include four assembly identity/reference checks. They run as part of the full Release test commands above and passed in the Phase 05 run. These are not translation tests; assembly metadata checks do not replace inspection of project references.
@@ -114,4 +114,17 @@ Environment: Windows x64, .NET SDK 10.0.402.
 - `dotnet test tests\Translator.App.Tests\Translator.App.Tests.csproj --configuration Release` — passed; 14 App tests.
 
 ## Phase 07 manual checks and review
-The Release WinForms app was launched locally. Clicking Translate with empty input displayed the validation message; this input was rejected before the translation service call. No live provider check was conducted for Phase 07. Remaining manual checks include live UI translation, offline behavior, responsiveness/cancellation, history restart and corrupt-file recovery, actual speech playback, and screenshots. A focused source review found no production logging of translation text, request URIs, or credentials; it does not replace end-to-end acceptance or a formal security audit. PR #8 is open against `main`; CI status was not checked.
+The Release WinForms app was launched locally. Clicking Translate with empty input displayed the validation message; this input was rejected before the translation service call. No live provider check was used as Phase 07 validation. Remaining manual checks include live UI translation, offline behavior, responsiveness/cancellation, history restart and corrupt-file recovery, and actual speech playback. A focused source review found no production logging of translation text, request URIs, or credentials; it does not replace end-to-end acceptance or a formal security audit. PR #8 is merged into `main`; Windows `build-test` passed.
+
+## Phase 08 evidence
+The author provided two application screenshots under `docs/images/`; they are linked from README and show a populated translation view and the ready form. They were reviewed for visible credentials or identifying data. The screenshots are not themselves evidence of a live provider request or full acceptance walkthrough. Separately, with explicit user authorization, one request using generic `Hello` for `en|tr` was sent through the WinForms app on 2026-12-09; a non-empty response appeared and the completion status was shown. No history-save action was selected. The student number was omitted at the author's request.
+
+## Phase 08 command evidence
+Environment: Windows x64, .NET SDK 10.0.402.
+
+- `dotnet restore Translator.slnx` — passed; all projects up to date.
+- `dotnet build Translator.slnx --configuration Release --no-restore` — initially failed with MSB3027/MSB3021 because the already-open Translator.App held files in its normal output directory. The app was left open to avoid disturbing possible user input.
+- `$phase8OutDir = Join-Path $env:TEMP 'YMH219-Phase08-build'; dotnet build Translator.slnx --configuration Release --no-restore "-p:OutDir=$phase8OutDir\"` — passed; isolated Release outputs, 0 warnings and 0 errors.
+- `dotnet test Translator.slnx --configuration Release --no-build` — passed; 58 tests total (21 Core, 23 Infrastructure, 14 App), 0 failed, 0 skipped.
+- `$phase8OutDir = Join-Path $env:TEMP 'YMH219-Phase08-build'; dotnet test Translator.slnx --configuration Release --no-build "-p:OutDir=$phase8OutDir\"` — passed; same 58 tests from the isolated Release outputs, 0 failed/skipped.
+- PR #8's Windows `.NET CI` `build-test` passed: [run 48343339890](https://github.com/alaamadii/YMH219-Translator/actions/runs/48343339890).

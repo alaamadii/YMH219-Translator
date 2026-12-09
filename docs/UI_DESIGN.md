@@ -31,7 +31,7 @@ Allow Unicode input, Arabic text direction RTL, correct character rendering for 
 Controls labeled, keyboard reachable, errors expressed in text, disabled state obvious, adequate contrast, and predictable focus.
 
 ## Screenshots
-At least two genuine screenshots required before submission; suggested successful translation and error/offline state. Screenshots cannot be generated from mockups.
+Two author-provided genuine application screenshots are linked from [README](../README.md): a sample translation view and the ready form. They are not mockups and are not treated as fresh live-provider test evidence. An offline/error screenshot remains pending if required for acceptance.
 
 ## Event contract
 | Control | Event | Behavior |
@@ -48,4 +48,4 @@ At least two genuine screenshots required before submission; suggested successfu
 | btnStopSpeech | Click | Cancel current local speech |
 | MainForm | FormClosing | Cancel and prevent disposed-control updates |
 
-Implemented with TableLayoutPanel, docking, keyboard-reachable controls, read-only output, and Arabic-script right-to-left direction. The form currently exposes English and Turkish; only `en|tr` has a recorded live smoke check. Voice enumeration found one enabled English (`en-US`) voice and no Turkish voice on the development machine, but actual playback was not tested. Visual/responsive manual acceptance, history UI walkthrough, and genuine screenshots remain pending.
+Implemented with TableLayoutPanel, docking, keyboard-reachable controls, read-only output, and Arabic-script right-to-left direction. The form currently exposes English and Turkish; only `en|tr` has a recorded live smoke check. Voice enumeration found one enabled English (`en-US`) voice and no Turkish voice on the development machine, but actual playback was not tested. Visual/responsive manual acceptance and the history UI walkthrough remain pending; screenshot evidence is linked from README.
