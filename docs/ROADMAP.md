@@ -7,7 +7,7 @@
 | 01 — Planning & Documentation | `docs/project-planning` | Detailed Markdown plans, traceability, architecture | Completed (PR #1 merged) |
 | 02 — Initialization | `chore/initialize-project` | Solution, projects, Git conventions, CI/test scaffold | Merged (PR #3) |
 | 03 — Core | `feat/core-domain` | Models, interfaces, input validator, language catalog | Merged (PR #4) |
-| 04 — API | `feat/translation-api` | Real async HTTP provider integration and fake HTTP tests | Implemented on feature branch; validation/PR in progress |
+| 04 — API | `feat/translation-api` | Real async HTTP provider integration and fake HTTP tests | PR #5 open; Windows CI passed; review pending |
 | 05 — UI | `feat/translator-ui` | WinForms inputs, output, responsiveness, failures | Not started |
 | 06 — Optional enhancements | `feat/history-and-enhancements` | JSON history, TTS where supported | Not started |
 | 07 — Quality | `fix/quality-and-testing` | Error tests, security review, manual tests | Not started |
@@ -33,4 +33,4 @@ Initialization is merged in PR #3. The Phase 04 full restore/build/test results 
 Core implementation is merged in PR #4. Phase 04 verified the documented 500-byte input limit and manually checked only the `en|tr` pair. An exhaustive provider language list remains unavailable in the reviewed official documentation.
 
 ## Phase 04 status
-The Infrastructure adapter validates input and configured language codes, performs asynchronous HTTP requests, parses the observed response fields, and maps expected provider failures. Automated tests are deterministic. The API has not yet been wired into the WinForms UI; no end-to-end UI or offline screenshot evidence exists.
+The Infrastructure adapter validates input and configured language codes, performs asynchronous HTTP requests, parses the observed response fields, and maps expected provider failures. Automated tests are deterministic. PR #5 is open and its Windows CI passed. The API has not yet been wired into the WinForms UI; no end-to-end UI or offline screenshot evidence exists.

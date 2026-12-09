@@ -38,5 +38,7 @@ PR #4 merged. Added immutable request/language models, typed result/error, async
 - **Provider verification:** Official API specification, usage limits and terms/privacy pages checked on 2026-12-09. One separate live request used only `Hello` with `en|tr`; HTTP 200 returned a non-empty translation. Only this pair and the observed response fields are verified. The terms describe long-term storage of submitted segments; see API_INTEGRATION.md and SECURITY_PRIVACY.md.
 - **Validation:** `dotnet restore Translator.slnx` passed; `dotnet build Translator.slnx --configuration Release --no-restore` passed with 0 warnings/errors; `dotnet test Translator.slnx --configuration Release --no-build` passed 37 tests (21 Core, 16 Infrastructure). The targeted Infrastructure test command passed 16 tests. See TESTING.md.
 - **Privacy:** No credentials, source text, translated text, request URI or response body are logged. Automated tests do not contact MyMemory.
-- **PR:** To be added after the branch is pushed and the PR is opened.
+- **Commit:** `5b9f512`
+- **PR:** [#5](https://github.com/alaamadii/YMH219-Translator/pull/5) — open, not merged.
+- **CI:** Windows .NET CI passed for commit `5b9f512`: [run 48246688432](https://github.com/alaamadii/YMH219-Translator/actions/runs/48246688432).
 - **Next:** Phase 05 must wire the service to WinForms and expose only provider-verified language pairs.

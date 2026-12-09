@@ -63,3 +63,4 @@ PR #4 merged Core models, `ITranslationService`, typed errors, configurable `Lan
 - FR-02: asynchronous HTTP parsing is implemented and tested, but the WinForms controls and end-to-end user workflow are not yet integrated.
 - FR-04/07: typed network, timeout, cancellation, rate-limit, provider, and invalid-response results are implemented; user-facing messages and key management remain outside this phase. The chosen provider currently requires no key.
 - Automated infrastructure tests use a fake handler; a separate manual `Hello` / `en|tr` smoke request was made on 2026-12-09. It does not validate any other language pair.
+- Phase 04 implementation is under review in [PR #5](https://github.com/alaamadii/YMH219-Translator/pull/5); it has not been merged.
