@@ -88,4 +88,4 @@ PR #4 merged. Added immutable request/language models, typed result/error, async
 - **Author details:** the author requested omission of the student number; README includes the author's name only and the checklist requirement remains pending.
 - **Manual acceptance:** one user-authorized live UI request using generic `Hello` for `en|tr` displayed a response on 2026-12-09. This single check does not verify other pairs. Offline behavior, responsiveness/cancellation, history restart/corruption, and speech playback remain unverified.
 - **Validation:** `dotnet restore Translator.slnx` passed. The normal-output Release build was blocked because the already-open Translator.App held output assemblies; without closing it, an isolated-output Release build passed with 0 warnings/errors. `dotnet test Translator.slnx --configuration Release --no-build` and the test run against isolated outputs both passed 58 tests (21 Core, 23 Infrastructure, 14 App), 0 failed/skipped. Exact commands are in TESTING.md.
-- **PR:** to be opened against `main` after review.
+- **PR:** [#9](https://github.com/alaamadii/YMH219-Translator/pull/9) — open against `main`; CI status not checked.

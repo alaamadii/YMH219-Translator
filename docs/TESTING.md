@@ -128,3 +128,4 @@ Environment: Windows x64, .NET SDK 10.0.402.
 - `dotnet test Translator.slnx --configuration Release --no-build` — passed; 58 tests total (21 Core, 23 Infrastructure, 14 App), 0 failed, 0 skipped.
 - `$phase8OutDir = Join-Path $env:TEMP 'YMH219-Phase08-build'; dotnet test Translator.slnx --configuration Release --no-build "-p:OutDir=$phase8OutDir\"` — passed; same 58 tests from the isolated Release outputs, 0 failed/skipped.
 - PR #8's Windows `.NET CI` `build-test` passed: [run 48343339890](https://github.com/alaamadii/YMH219-Translator/actions/runs/48343339890).
+- PR #9 is open against `main`; its CI status has not been checked.

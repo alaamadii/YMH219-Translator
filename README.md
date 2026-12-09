@@ -68,4 +68,4 @@ Two genuine application screenshots were provided and are included below. They a
 **Alaa Madi**
 
 ## Development status
-Phases 01–07 are merged, including Phase 07 quality work in [PR #8](https://github.com/alaamadii/YMH219-Translator/pull/8), whose Windows CI passed. Phase 08 final-submission preparation is on `docs/final-submission`. The author requested that the student number be omitted; other manual acceptance remains pending. See [docs/ROADMAP.md](docs/ROADMAP.md) and [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for evidence and outstanding work.
+Phases 01–07 are merged, including Phase 07 quality work in [PR #8](https://github.com/alaamadii/YMH219-Translator/pull/8), whose Windows CI passed. Phase 08 final-submission preparation is in [PR #9](https://github.com/alaamadii/YMH219-Translator/pull/9). The author requested that the student number be omitted; other manual acceptance remains pending. See [docs/ROADMAP.md](docs/ROADMAP.md) and [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for evidence and outstanding work.

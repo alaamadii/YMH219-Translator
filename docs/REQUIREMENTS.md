@@ -94,3 +94,4 @@ PR #4 merged Core models, `ITranslationService`, typed errors, configurable `Lan
 - Author identity: README names Alaa Madi. The student number is omitted at the author's request; the checklist item remains incomplete if required by the course.
 - One user-authorized live UI request using generic `Hello` for `en|tr` displayed a response on 2026-12-09. This single check does not verify the reverse direction or repeatability. Offline behavior, responsiveness/cancellation, history restart/corruption, and actual speech playback remain pending.
 - Phase 08 local restore passed; an isolated-output Release build passed with 0 warnings/errors; Release tests passed 58 (21 Core, 23 Infrastructure, 14 App), 0 failed/skipped. The standard-output build initially encountered locked files because the app was left open; see TESTING.md.
+- [PR #9](https://github.com/alaamadii/YMH219-Translator/pull/9) is open against `main`; CI status has not been checked.
