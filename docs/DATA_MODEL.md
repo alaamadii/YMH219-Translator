@@ -1,9 +1,9 @@
 # Data Model and DTO Plan
 
-> Proposed shapes; actual names and fields subject to implementation review.
+> Core models are implemented. The minimal MyMemory DTOs described below were added in Phase 04; they intentionally include only fields observed and consumed by the adapter.
 
 ## TranslationRequest
-- `SourceText: string`: required; trim/size rules documented.
+- `SourceText: string`: required; preserved as entered and validated against the provider's 500-byte UTF-8 limit.
 - `SourceLanguageCode: string`: provider-supported source code.
 - `TargetLanguageCode: string`: provider-supported target code.
 
@@ -24,7 +24,7 @@
 - `CreatedAtUtc: DateTimeOffset`
 
 ## Provider-specific DTO
-Model only actual JSON fields verified against response samples, in Infrastructure, not Core. Do not treat an external numeric match score as translation accuracy without validation.
+`MyMemoryResponseDto` and `MyMemoryResponseDataDto` are internal Infrastructure types. They model nullable `responseStatus`, `responseData`, and `translatedText` fields observed in the live sample. Unknown fields, including match scores, are ignored. Do not treat a provider match score as translation accuracy. A complete official response schema is not available in the reviewed documentation.
 
 ## Persistence (optional)
 Local user-specific JSON under `Environment.SpecialFolder.LocalApplicationData`, not the repo. Use explicit history preference, error handling for missing/corrupt files, atomic replacement where feasible, and deletion behavior.
@@ -35,5 +35,5 @@ Local user-specific JSON under `Environment.SpecialFolder.LocalApplicationData`,
 ## Concrete model contracts
 Use immutable request and language records. Result carries successful text or typed failure: Validation, Network, Timeout, Cancelled, RateLimited, ProviderRejected, InvalidResponse, Unexpected. Provider DTO fields nullable until validated. History uses versioned JSON envelope with schemaVersion and items; UTC timestamps, GUID IDs and Unicode. Reject unsupported versions without overwriting original file.
 
-## Phase 03 implemented contracts
-Language and TranslationRequest are sealed records; request ToString omits text. TranslationResult is a sealed immutable class with Success and Failure factories, nullable success fields on failure, and typed TranslationError. ValidationIssue enumerates text, language, size and Unicode errors. No history or provider DTOs yet.
+## Implemented contracts
+Language and TranslationRequest are sealed records; request ToString omits text. TranslationResult is a sealed immutable class with Success and Failure factories, nullable success fields on failure, and typed TranslationError. ValidationIssue enumerates text, language, size and Unicode errors. History models and persistence are not implemented.

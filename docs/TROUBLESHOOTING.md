@@ -1,6 +1,6 @@
 # Troubleshooting Guide
 
-> Proposed cases; verified resolutions and exact commands will be added as issues are encountered.
+> Phase 04 API diagnostics are implemented as typed results. UI messages and user-facing recovery are pending Phase 05.
 
 | Problem | Likely cause | Suggested diagnostic |
 |---|---|---|
@@ -9,6 +9,8 @@
 | No translation received | Offline network, provider outage, invalid input | Test network and review sanitized status |
 | Request takes too long | Provider slow or blocked | Confirm configured timeout and cancellation |
 | HTTP 429 | Provider rate limit | Wait; inspect official quota guidance |
+| Input rejected before request | More than 500 UTF-8 bytes, unsupported configured code, identical languages, or multiple paragraphs | Shorten to one paragraph and select a configured code |
+| Daily quota reached | MyMemory anonymous daily usage limit | Wait for provider quota reset; no automatic retry is performed |
 | Provider response invalid | JSON schema changed, non-JSON response | Inspect sanitized sample response, update DTO tests |
 | Wrong characters | Unicode/display controls | Verify UTF-8 response and font |
 | Languages missing | Provider doesn't support requested code | Check official language support |
@@ -27,4 +29,7 @@ Record Windows and .NET versions, reproducible steps, sanitized errors, expected
 6. Preserve corrupted history before recovery. These are planned procedures, not verified fixes.
 
 ## Phase 02 setup checks
-If dotnet is missing, install stable .NET 10 SDK. Check dotnet --list-sdks and global.json roll-forward. For Windows targeting errors inspect EnableWindowsTargeting; GUI execution requires Windows. For NuGet or test discovery failures inspect restore output and test SDK packages. Inspect Windows CI logs before claiming success.
+The current environment has .NET SDK 10.0.402. If another machine lacks the SDK, install a compatible stable .NET 10 SDK and check `dotnet --list-sdks` and `global.json` roll-forward. For Windows targeting errors inspect `EnableWindowsTargeting`; GUI execution requires Windows. For NuGet or test discovery failures inspect restore output and test SDK packages.
+
+## Provider privacy and limits
+MyMemory's terms describe long-term storage of submitted segments. Do not use real confidential text to diagnose the service. Its usage page reports 5,000 characters/day for anonymous use; provider limits may change. See [API_INTEGRATION.md](API_INTEGRATION.md) for checked official references.

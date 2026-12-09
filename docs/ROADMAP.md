@@ -1,13 +1,13 @@
 # Development Roadmap
 
-> Status at planning PR: STEP 01 documentation prepared for review; no implementation stages started.
+> Current status: Phases 01–03 are merged. Phase 04 API integration is implemented on its feature branch; the WinForms UI is the next required phase.
 
 | Step | Planned branch | Deliverables | Status |
 |---|---|---|---|
 | 01 — Planning & Documentation | `docs/project-planning` | Detailed Markdown plans, traceability, architecture | Completed (PR #1 merged) |
-| 02 — Initialization | `chore/initialize-project` | Solution, projects, Git conventions, CI/test scaffold | Merged; PR CI passed |
-| 03 — Core | `feat/core-domain` | Models, interfaces, input validator, language catalog | In review; CI pending |
-| 04 — API | `feat/translation-api` | Real async HTTP provider integration and fake HTTP tests | Not started |
+| 02 — Initialization | `chore/initialize-project` | Solution, projects, Git conventions, CI/test scaffold | Merged (PR #3) |
+| 03 — Core | `feat/core-domain` | Models, interfaces, input validator, language catalog | Merged (PR #4) |
+| 04 — API | `feat/translation-api` | Real async HTTP provider integration and fake HTTP tests | Implemented on feature branch; validation/PR in progress |
 | 05 — UI | `feat/translator-ui` | WinForms inputs, output, responsiveness, failures | Not started |
 | 06 — Optional enhancements | `feat/history-and-enhancements` | JSON history, TTS where supported | Not started |
 | 07 — Quality | `fix/quality-and-testing` | Error tests, security review, manual tests | Not started |
@@ -15,7 +15,7 @@
 
 ## Dependencies
 - STEP 02 requires STEP 01 review and verified SDK.
-- STEP 04 requires validated provider API contract, language support and service terms.
+- STEP 04 requires documented provider contract and terms; exhaustive provider language coverage remains unverified, so only verified codes may be exposed by the UI.
 - STEP 05 requires API/Core integration.
 - Optional history/TTS must not delay mandatory assignment functionality.
 - Submission only after actual test execution and real screenshots.
@@ -24,10 +24,13 @@
 One feature branch/PR at a time, no direct writes to main after initialization, and no merging without explicit user approval. Update DEVELOPMENT.md, DECISIONS.md, REQUIREMENTS.md and TESTING.md on each phase.
 
 ## Phase exit gates
-02: Windows build and starter tests, CI configured. 03: models/validation tested. 04: provider verified, live smoke test and deterministic failures tested. 05: responsive UI and offline demonstration. 06: optional features independently verified. 07: actual acceptance evidence. 08: screenshots, author details and README reviewed. Documentation alone cannot complete implementation gates.
+02: Windows build and starter tests, CI configured. 03: models/validation tested. 04: endpoint, limits and terms checked; one live pair smoke-tested; deterministic adapter failures tested. Full provider schema and language coverage remain unverified. 05: responsive UI and offline demonstration. 06: optional features independently verified. 07: actual acceptance evidence. 08: screenshots, author details and README reviewed. Documentation alone cannot complete implementation gates.
 
 ## Phase 02 status
-Scaffold prepared on feature branch; verification pending Windows CI. Phase 03 and later not started. Do not mark Phase 02 fully complete until restore, build and tests pass.
+Initialization is merged in PR #3. The Phase 04 full restore/build/test results are recorded in [TESTING.md](TESTING.md).
 
 ## Phase 03 status
-Phase 02 merged and PR CI successful. Phase 03 core implementation on feature branch, awaiting CI and review. Phase 04 must verify provider languages and byte limit before configuring catalog/validator.
+Core implementation is merged in PR #4. Phase 04 verified the documented 500-byte input limit and manually checked only the `en|tr` pair. An exhaustive provider language list remains unavailable in the reviewed official documentation.
+
+## Phase 04 status
+The Infrastructure adapter validates input and configured language codes, performs asynchronous HTTP requests, parses the observed response fields, and maps expected provider failures. Automated tests are deterministic. The API has not yet been wired into the WinForms UI; no end-to-end UI or offline screenshot evidence exists.
