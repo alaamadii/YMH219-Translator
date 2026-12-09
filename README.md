@@ -64,4 +64,4 @@ No authentic application screenshots exist yet. At least **two real screenshots*
 **Alaa Madi** — student number **to be added by the student** before final submission.
 
 ## Development status
-Phases 01–05 are merged, including WinForms PR #6. Phase 06 implementation is in progress on `feat/history-and-enhancements`; see [docs/ROADMAP.md](docs/ROADMAP.md) and [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for current validation and PR status.
+Phases 01–05 are merged, including WinForms PR #6. Phase 06 is implemented on `feat/history-and-enhancements` and proposed in [PR #7](https://github.com/alaamadii/YMH219-Translator/pull/7); it has not been merged. See [docs/ROADMAP.md](docs/ROADMAP.md) and [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for validation and outstanding manual acceptance.

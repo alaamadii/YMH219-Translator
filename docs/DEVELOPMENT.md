@@ -66,4 +66,5 @@ PR #4 merged. Added immutable request/language models, typed result/error, async
 - **Validation:** `dotnet restore Translator.slnx` passed; `dotnet build Translator.slnx --configuration Release --no-restore` passed with 0 warnings/errors; `dotnet test Translator.slnx --configuration Release --no-build` passed 52 tests (21 Core, 22 Infrastructure, 9 App), 0 failed/skipped. No live translation API calls were made.
 - **Privacy:** Translation history is written only after explicit user action under LocalAppData. Malformed, unsupported, or interrupted history data is not silently replaced; confirmed Clear history deletes it. Neither source nor translated text is logged. Speech receives translated output only and stays local.
 - **Manual acceptance pending:** App launch and feature walkthrough; history across app restarts and corrupt-file recovery; actual speech playback for an available voice; offline UI test; screenshots.
-- **PR:** To be recorded after the Phase 06 branch PR is opened; no merge performed.
+- **Commit:** `66e1e91` (implementation and phase documentation).
+- **PR:** [#7](https://github.com/alaamadii/YMH219-Translator/pull/7) — open against `main`; no merge performed.
