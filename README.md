@@ -1,4 +1,4 @@
-# YMH219 — Multilingual Translator
+# YMH219 : Multilingual Translator
 
 **Course:** Nesne Tabanlı Programlama (YMH 219) — Fırat University  
 **Assignment:** Çok Dilli Sözlük ve Çeviri Uygulaması (API)  
