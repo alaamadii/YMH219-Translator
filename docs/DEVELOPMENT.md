@@ -28,3 +28,6 @@ PR #1 merged. Follow-up expands technical contracts, acceptance rules, UI events
 
 ## Phase 02 — Initialization
 Branch chore/initialize-project. PR #1 and #2 merged. Added five projects, SLNX, shared settings, SDK selection, minimal WinForms shell, four architecture smoke tests and Windows CI. Git 2.47.3 available; dotnet absent in local environment. User authorized scaffolding with CI verification. Restore/build/test and GUI launch not performed locally. CI pending. No later-phase logic implemented.
+
+## Phase 03 — Core domain
+PR #3 merged; its Windows CI run succeeded (https://github.com/alaamadii/YMH219-Translator/actions/runs/48240308133). Added immutable request/language models, typed result/error, async service interface, injected language catalog and UTF-8 validator, plus deterministic domain tests. Local SDK unavailable; Phase 03 CI pending. No HTTP, UI or history implementation.

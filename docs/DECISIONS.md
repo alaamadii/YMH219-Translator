@@ -51,3 +51,6 @@ Proposed: verify actual provider limits before defining constants; character cou
 
 ## ADR-009 — Initialization configuration
 Selected SLNX and .NET 10 baseline with latestFeature roll-forward to allow installed stable 10.0 feature bands. Shared props enable nullable, implicit usings and deterministic builds. Windows targeting enabled for compilation on other hosts; execution remains Windows-only. Windows CI is the verification path because local SDK is unavailable. Package compatibility remains pending. Standard Program/MainForm startup avoids unnecessary DI.
+
+## ADR-010 — Provider-independent validation
+Inject supported languages and positive UTF-8 byte limit rather than hardcode unverified provider values. Reject identical languages, malformed Unicode and whitespace-only text. Preserve source text exactly, including whitespace for byte counting. Case-insensitive trimmed code lookup; callers use canonical catalog codes for provider requests. Typed result factories prevent successful blank text and failures carrying translations. Alternative: provider-specific constants in Core; rejected to preserve independence.

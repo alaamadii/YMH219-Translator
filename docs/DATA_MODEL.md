@@ -34,3 +34,6 @@ Local user-specific JSON under `Environment.SpecialFolder.LocalApplicationData`,
 
 ## Concrete model contracts
 Use immutable request and language records. Result carries successful text or typed failure: Validation, Network, Timeout, Cancelled, RateLimited, ProviderRejected, InvalidResponse, Unexpected. Provider DTO fields nullable until validated. History uses versioned JSON envelope with schemaVersion and items; UTC timestamps, GUID IDs and Unicode. Reject unsupported versions without overwriting original file.
+
+## Phase 03 implemented contracts
+Language and TranslationRequest are sealed records; request ToString omits text. TranslationResult is a sealed immutable class with Success and Failure factories, nullable success fields on failure, and typed TranslationError. ValidationIssue enumerates text, language, size and Unicode errors. No history or provider DTOs yet.
