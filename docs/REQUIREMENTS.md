@@ -87,3 +87,4 @@ PR #4 merged Core models, `ITranslationService`, typed errors, configurable `Lan
 - Privacy review: production source inspection found no logging of submitted/translated text, request URIs, or credentials. This is a focused code review, not a penetration test or provider audit. Local history remains plaintext and user-controlled.
 - Release checks passed: 58 tests (21 Core, 23 Infrastructure, 14 App), 0 failed/skipped; build had 0 warnings/errors.
 - Manual UI evidence is limited to empty-input validation; no live provider call was made for Phase 07. Offline behavior, responsive slow/cancel flows, history restart/corruption UI, audio playback, and screenshots remain pending.
+- [PR #8](https://github.com/alaamadii/YMH219-Translator/pull/8) is open against `main`; Phase 07 CI was not checked.

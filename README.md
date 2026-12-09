@@ -64,4 +64,4 @@ No authentic application screenshots exist yet. At least **two real screenshots*
 **Alaa Madi** — student number **to be added by the student** before final submission.
 
 ## Development status
-Phases 01–06 are merged, including optional history and local speech in [PR #7](https://github.com/alaamadii/YMH219-Translator/pull/7). Phase 07 quality work is on `fix/quality-and-testing`; focused automated checks pass, while full manual acceptance remains pending. See [docs/ROADMAP.md](docs/ROADMAP.md) and [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for evidence and outstanding acceptance work.
+Phases 01–06 are merged, including optional history and local speech in [PR #7](https://github.com/alaamadii/YMH219-Translator/pull/7). Phase 07 quality work is in [PR #8](https://github.com/alaamadii/YMH219-Translator/pull/8); focused automated checks pass, while full manual acceptance remains pending. See [docs/ROADMAP.md](docs/ROADMAP.md) and [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for evidence and outstanding acceptance work.

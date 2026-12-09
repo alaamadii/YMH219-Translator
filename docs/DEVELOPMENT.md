@@ -78,4 +78,4 @@ PR #4 merged. Added immutable request/language models, typed result/error, async
 - **Validation:** `dotnet restore Translator.slnx` passed; `dotnet build Translator.slnx --configuration Release --no-restore` passed with 0 warnings/errors; `dotnet test Translator.slnx --configuration Release --no-build` passed 58 tests (21 Core, 23 Infrastructure, 14 App), 0 failed/skipped. Targeted Infrastructure and App test commands also passed 23 and 14 tests.
 - **Manual UI:** launched the Release app and verified that Translate with empty input shows the validation message without sending a request. No phase live-provider test was performed. Full live translation, offline behavior, UI responsiveness/cancellation, history restart/corruption, speech playback, and screenshots remain pending.
 - **CI:** no Phase 07 CI result has been checked.
-- **PR:** to be opened against `main` after final review.
+- **PR:** [#8](https://github.com/alaamadii/YMH219-Translator/pull/8) — open against `main`.
