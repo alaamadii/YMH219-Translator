@@ -12,19 +12,31 @@ public partial class MainForm : Form
     private const int MaxUtf8Bytes = 500;
 
     private readonly ITranslationService translationService;
+    private readonly IHistoryRepository historyRepository;
+    private readonly ITextToSpeechService textToSpeechService;
     private readonly TranslationValidator validator;
     private CancellationTokenSource? activeRequestCancellation;
+    private TranslationRequest? lastSuccessfulRequest;
+    private string? lastSuccessfulTranslation;
     private long requestVersion;
     private bool isUpdatingLanguages;
     private bool isClosing;
     private bool closeWhenRequestCompletes;
 
-    public MainForm(ITranslationService translationService, LanguageCatalog languageCatalog)
+    public MainForm(
+        ITranslationService translationService,
+        LanguageCatalog languageCatalog,
+        IHistoryRepository historyRepository,
+        ITextToSpeechService textToSpeechService)
     {
         ArgumentNullException.ThrowIfNull(translationService);
         ArgumentNullException.ThrowIfNull(languageCatalog);
+        ArgumentNullException.ThrowIfNull(historyRepository);
+        ArgumentNullException.ThrowIfNull(textToSpeechService);
 
         this.translationService = translationService;
+        this.historyRepository = historyRepository;
+        this.textToSpeechService = textToSpeechService;
         validator = new TranslationValidator(languageCatalog, MaxUtf8Bytes);
 
         InitializeComponent();
@@ -36,6 +48,10 @@ public partial class MainForm : Form
         cancelButton.Click += (_, _) => CancelCurrentRequest();
         clearButton.Click += (_, _) => ClearFields();
         swapLanguagesButton.Click += (_, _) => SwapLanguages();
+        saveHistoryButton.Click += async (_, _) => await SaveCurrentTranslationToHistoryAsync();
+        openHistoryButton.Click += (_, _) => OpenHistory();
+        speakButton.Click += (_, _) => StartSpeakingCurrentTranslation();
+        stopSpeakingButton.Click += (_, _) => StopSpeaking();
         UpdateByteCount();
     }
 
@@ -78,6 +94,7 @@ public partial class MainForm : Form
         var version = ++requestVersion;
         var requestCancellation = new CancellationTokenSource();
         activeRequestCancellation = requestCancellation;
+        ResetSuccessfulTranslation();
         translatedTextBox.Clear();
         SetBusy(true);
         statusLabel.Text = "Translating with MyMemory...";
@@ -95,6 +112,10 @@ public partial class MainForm : Form
             else if (result.IsSuccess && !string.IsNullOrWhiteSpace(result.TranslatedText))
             {
                 translatedTextBox.Text = result.TranslatedText;
+                lastSuccessfulRequest = request;
+                lastSuccessfulTranslation = result.TranslatedText;
+                saveHistoryButton.Enabled = true;
+                speakButton.Enabled = true;
                 UpdateTranslatedTextDirection();
                 statusLabel.Text = "Translation complete — MyMemory.";
             }
@@ -141,6 +162,10 @@ public partial class MainForm : Form
                 translateButton.Enabled = false;
                 cancelButton.Enabled = false;
                 clearButton.Enabled = false;
+                saveHistoryButton.Enabled = false;
+                openHistoryButton.Enabled = false;
+                speakButton.Enabled = false;
+                stopSpeakingButton.Enabled = false;
                 statusLabel.Text = "Cancelling translation before closing...";
                 activeRequestCancellation.Cancel();
             }
@@ -174,7 +199,9 @@ public partial class MainForm : Form
         if (isUpdatingLanguages || isClosing)
             return;
 
+        requestVersion++;
         InvalidateActiveRequest();
+        ResetSuccessfulTranslation();
         translatedTextBox.Clear();
         statusLabel.Text = "Ready.";
         UpdateByteCount();
@@ -186,7 +213,6 @@ public partial class MainForm : Form
         if (activeRequestCancellation is null)
             return;
 
-        requestVersion++;
         activeRequestCancellation.Cancel();
         activeRequestCancellation = null;
         SetBusy(false);
@@ -207,6 +233,7 @@ public partial class MainForm : Form
     {
         sourceTextBox.Clear();
         translatedTextBox.Clear();
+        ResetSuccessfulTranslation();
         statusLabel.Text = "Ready.";
     }
 
@@ -245,6 +272,104 @@ public partial class MainForm : Form
     {
         translateButton.Enabled = !isBusy;
         cancelButton.Enabled = isBusy;
+    }
+
+    internal async Task SaveCurrentTranslationToHistoryAsync()
+    {
+        var request = lastSuccessfulRequest;
+        var translatedText = lastSuccessfulTranslation;
+        if (request is null || string.IsNullOrWhiteSpace(translatedText) || isClosing)
+            return;
+
+        var version = requestVersion;
+        saveHistoryButton.Enabled = false;
+        statusLabel.Text = "Saving translation locally...";
+        try
+        {
+            await historyRepository.SaveAsync(new TranslationHistoryItem(
+                Guid.NewGuid(),
+                request.SourceText,
+                translatedText,
+                request.SourceLanguageCode,
+                request.TargetLanguageCode,
+                DateTimeOffset.UtcNow));
+            if (!isClosing && requestVersion == version)
+                statusLabel.Text = "Translation saved locally.";
+        }
+        catch (InvalidDataException)
+        {
+            if (!isClosing && requestVersion == version)
+            {
+                statusLabel.Text =
+                    "History could not be saved because its file is damaged or from an unsupported version. Clear history explicitly to remove it.";
+            }
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            if (!isClosing && requestVersion == version)
+                statusLabel.Text = "Could not save translation history locally.";
+        }
+        finally
+        {
+            if (!isClosing && requestVersion == version)
+                saveHistoryButton.Enabled = lastSuccessfulRequest is not null;
+        }
+    }
+
+    internal void StartSpeakingCurrentTranslation()
+    {
+        var request = lastSuccessfulRequest;
+        var translatedText = lastSuccessfulTranslation;
+        if (request is null || string.IsNullOrWhiteSpace(translatedText) || isClosing)
+            return;
+
+        stopSpeakingButton.Enabled = false;
+        var result = textToSpeechService.StartSpeaking(translatedText, request.TargetLanguageCode);
+        switch (result)
+        {
+            case SpeechOperationResult.Started:
+                stopSpeakingButton.Enabled = true;
+                statusLabel.Text = "Reading the translation aloud with a local Windows voice.";
+                break;
+            case SpeechOperationResult.NoCompatibleVoice:
+                statusLabel.Text =
+                    $"No installed speech voice supports {targetLanguageComboBox.Text}.";
+                break;
+            default:
+                statusLabel.Text = "Local speech is unavailable on this device.";
+                break;
+        }
+    }
+
+    internal void StopSpeaking()
+    {
+        var result = textToSpeechService.StopSpeaking();
+        if (result == SpeechOperationResult.Stopped)
+        {
+            stopSpeakingButton.Enabled = false;
+            statusLabel.Text = "Speech stopped.";
+        }
+        else
+        {
+            statusLabel.Text = "Could not stop local speech.";
+        }
+    }
+
+    private void OpenHistory()
+    {
+        if (isClosing)
+            return;
+
+        using var historyForm = new HistoryForm(historyRepository);
+        historyForm.ShowDialog(this);
+    }
+
+    private void ResetSuccessfulTranslation()
+    {
+        lastSuccessfulRequest = null;
+        lastSuccessfulTranslation = null;
+        saveHistoryButton.Enabled = false;
+        speakButton.Enabled = false;
     }
 
     private bool IsCurrentRequest(long version, CancellationTokenSource requestCancellation) =>

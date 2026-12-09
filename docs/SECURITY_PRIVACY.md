@@ -8,6 +8,7 @@ The WinForms application sends source text and selected language codes to MyMemo
 - Committed API keys or credentials if provider changes.
 - Provider-side processing, rate limiting, outages and policy changes.
 - Locally stored history visible to anyone with access to the Windows profile.
+- Temporary history write data may remain if the process is interrupted; the repository detects an unfinished write and requires explicit clearing before continuing.
 - Unexpected formatting in provider output.
 
 ## Provider-specific privacy notice
@@ -20,15 +21,18 @@ MyMemory's [terms and conditions](https://mymemory.translated.net/terms-and-cond
 - Keep API credentials out of source code, `.gitignore` and screenshots; use environment or untracked local config when required.
 - Treat provider response strictly as data; display text safely, no execution or arbitrary file paths.
 - Bound input size; avoid endless retries.
-- Ask before enabling or clearly disclose optional local history; provide deletion.
-- Prefer storage under user's LocalAppData. No secrets or history in Git.
+- History is opt-in per translation: it is written only after **Save translation**, never automatically. Explain the local storage and provide a confirmed **Clear history** action.
+- Store history under the current user's LocalAppData, not in the repository. The JSON file is plaintext and is not encrypted; anyone with access to the profile may read it.
+- If existing history is malformed, unsupported, or an interrupted write is detected, report it and do not silently replace it. The user can explicitly clear the unreadable file.
+- Text-to-speech uses only locally installed Windows voices and receives translated output only. No speech text is sent to MyMemory or another service.
+- No secrets or history are committed to Git.
 - Retain data only to support app workflows; no cloud account/backend.
 
 ## Limitations
-No end-to-end confidentiality or guaranteed translation accuracy is claimed. Provider terms and limits can change. No API key, contact email, translation history, or telemetry is configured in this phase.
+No end-to-end confidentiality or guaranteed translation accuracy is claimed. Provider terms and limits can change. No API key, contact email, automatic history persistence, or telemetry is configured.
 
 ## Submission verification
 Check `.gitignore`, commit history, screenshots and README for leaked keys, private translation text or false claims.
 
 ## Data inventory and review
-Source text and pair: HTTPS only on explicit Translate action, never logged by the adapter or UI. Output: displayed in the current form session and not persisted. Credentials: none. Diagnostics: typed error categories only, never URI/query/body. A visible notice discloses provider transmission and possible retention. Manual inspection of the full UI flow remains pending.
+Source text and pair: sent to MyMemory over HTTPS only on explicit Translate action; never logged. Output: displayed in the current session and not persisted unless the user selects **Save translation**. Saved source and translated text: plaintext JSON under LocalAppData, loaded only when the user opens History, deletable through **Clear history**, and never logged or committed. Speech: local Windows voice only, translated output only, not transmitted. Credentials: none. Diagnostics: typed error categories only, never URI/query/body. The main UI discloses provider transmission and possible retention; the History UI discloses local storage. Manual UI walkthrough remains pending.

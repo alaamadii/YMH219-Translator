@@ -11,6 +11,10 @@ partial class MainForm
     private Button translateButton = null!;
     private Button cancelButton = null!;
     private Button clearButton = null!;
+    private Button saveHistoryButton = null!;
+    private Button openHistoryButton = null!;
+    private Button speakButton = null!;
+    private Button stopSpeakingButton = null!;
     private Label statusLabel = null!;
     private Label byteCountLabel = null!;
 
@@ -37,6 +41,10 @@ partial class MainForm
         translateButton = new Button();
         cancelButton = new Button();
         clearButton = new Button();
+        saveHistoryButton = new Button();
+        openHistoryButton = new Button();
+        speakButton = new Button();
+        stopSpeakingButton = new Button();
         statusLabel = new Label();
         byteCountLabel = new Label();
 
@@ -64,11 +72,12 @@ partial class MainForm
 
         privacyNotice.AutoSize = true;
         privacyNotice.Dock = DockStyle.Fill;
+        privacyNotice.MaximumSize = new Size(920, 0);
         privacyNotice.Margin = new Padding(0, 0, 0, 14);
         privacyNotice.Padding = new Padding(10, 8, 10, 8);
         privacyNotice.BackColor = Color.FromArgb(255, 246, 220);
         privacyNotice.ForeColor = Color.FromArgb(105, 72, 0);
-        privacyNotice.Text = "Translation text is sent to MyMemory and may be retained by the provider. Do not submit confidential or sensitive information.";
+        privacyNotice.Text = "Translation text is sent to MyMemory and may be retained by the provider. Do not submit confidential or sensitive information. Saved history stays on this device and is kept only when you choose Save.";
 
         languageLayout.AutoSize = true;
         languageLayout.Dock = DockStyle.Fill;
@@ -167,10 +176,37 @@ partial class MainForm
         clearButton.AutoSize = true;
         clearButton.Text = "Clear";
         clearButton.UseVisualStyleBackColor = true;
+        clearButton.Margin = new Padding(0, 0, 8, 0);
+
+        saveHistoryButton.AutoSize = true;
+        saveHistoryButton.Text = "Save translation";
+        saveHistoryButton.Enabled = false;
+        saveHistoryButton.UseVisualStyleBackColor = true;
+        saveHistoryButton.Margin = new Padding(0, 0, 8, 0);
+
+        openHistoryButton.AutoSize = true;
+        openHistoryButton.Text = "History";
+        openHistoryButton.UseVisualStyleBackColor = true;
+        openHistoryButton.Margin = new Padding(0, 0, 8, 0);
+
+        speakButton.AutoSize = true;
+        speakButton.Text = "Read aloud";
+        speakButton.Enabled = false;
+        speakButton.UseVisualStyleBackColor = true;
+        speakButton.Margin = new Padding(0, 0, 8, 0);
+
+        stopSpeakingButton.AutoSize = true;
+        stopSpeakingButton.Text = "Stop speech";
+        stopSpeakingButton.Enabled = false;
+        stopSpeakingButton.UseVisualStyleBackColor = true;
 
         actionLayout.Controls.Add(translateButton);
         actionLayout.Controls.Add(cancelButton);
         actionLayout.Controls.Add(clearButton);
+        actionLayout.Controls.Add(saveHistoryButton);
+        actionLayout.Controls.Add(openHistoryButton);
+        actionLayout.Controls.Add(speakButton);
+        actionLayout.Controls.Add(stopSpeakingButton);
 
         var infoLayout = new TableLayoutPanel();
         infoLayout.Dock = DockStyle.Fill;

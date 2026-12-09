@@ -53,5 +53,18 @@ PR #4 merged. Added immutable request/language models, typed result/error, async
 - **Validation:** `dotnet restore Translator.slnx` passed; `dotnet build Translator.slnx --configuration Release --no-restore` passed with 0 warnings/errors; `dotnet test Translator.slnx --configuration Release --no-build` passed 42 tests (21 Core, 16 Infrastructure, 5 App), 0 failed/skipped. Manual UI/live-provider acceptance has not been performed.
 - **Limitations:** only `en|tr` has a recorded live smoke check; the UI also allows selecting the reverse direction, which has not been manually verified. Screenshots remain pending.
 - **Commit:** `be8e25c` (implementation and phase documentation).
-- **PR:** [#6](https://github.com/alaamadii/YMH219-Translator/pull/6) — open against `main`; no merge performed.
+- **PR:** [#6](https://github.com/alaamadii/YMH219-Translator/pull/6) — merged into `main` (`7f5a486`).
 - **CI:** Windows `build-test` passed for implementation commit `be8e25c`: [run 48270473857](https://github.com/alaamadii/YMH219-Translator/actions/runs/48270473857).
+
+## 2026-12-09 — Phase 06: Optional history and local speech
+- **Branch:** `feat/history-and-enhancements`
+- **Base:** latest fetched `origin/main`, including merged PR #6 (`7f5a486`).
+- **Scope:** explicit local translation history and local Windows text-to-speech only; Phase 07 quality/acceptance and Phase 08 submission work remain out of scope.
+- **Implementation:** Core history/speech contracts; Infrastructure versioned JSON repository; LocalAppData composition; explicit save, view, and confirmed delete UI; `System.Speech` adapter using matching installed voice language; fake service orchestration tests and temporary-directory persistence tests.
+- **Provider/API verification:** Microsoft Learn `SpeechSynthesizer` and `GetInstalledVoices` documentation and NuGet `System.Speech` page checked on 2026-12-09. NuGet `System.Speech` 11.0.1 restored and the Windows-targeted .NET 10 app built. The package is Windows-only and relies on locally installed voices; no speech text is sent externally.
+- **Local voice check:** Windows speech voice enumeration found one enabled English (`en-US`) voice and no Turkish voice. This checked voice availability only; audio playback and the WinForms speech button were not manually exercised.
+- **Validation:** `dotnet restore Translator.slnx` passed; `dotnet build Translator.slnx --configuration Release --no-restore` passed with 0 warnings/errors; `dotnet test Translator.slnx --configuration Release --no-build` passed 52 tests (21 Core, 22 Infrastructure, 9 App), 0 failed/skipped. No live translation API calls were made.
+- **Privacy:** Translation history is written only after explicit user action under LocalAppData. Malformed, unsupported, or interrupted history data is not silently replaced; confirmed Clear history deletes it. Neither source nor translated text is logged. Speech receives translated output only and stays local.
+- **Manual acceptance pending:** App launch and feature walkthrough; history across app restarts and corrupt-file recovery; actual speech playback for an available voice; offline UI test; screenshots.
+- **Commit:** `66e1e91` (implementation and phase documentation).
+- **PR:** [#7](https://github.com/alaamadii/YMH219-Translator/pull/7) — open against `main`; no merge performed.

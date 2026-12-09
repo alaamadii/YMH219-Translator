@@ -11,7 +11,7 @@ A user selects source and target languages, enters text, clicks Translate, and r
 
 ## In scope
 - Required: two language selectors; text input; a real translation web API; asynchronous operation; displayed translation; a separate translation service; clear network/service error messages.
-- Optional: translation history, persisted history, predefined language list, spoken translated text.
+- Optional: explicitly saved local translation history, predefined language list, and local speech for translated text.
 - Engineering additions: robust validation, cancellation, timeout, privacy information, tests, documentation.
 
 ## Out of scope
@@ -24,4 +24,4 @@ Each teacher-mandated requirement in [REQUIREMENTS.md](REQUIREMENTS.md) has actu
 Public GitHub repository and a GitHub profile URL submitted through Google Classroom. The supplied assignment sheet does not specify a due date. README must contain genuine screenshots, build/run instructions, limitations and student identification.
 
 ## Release scenarios
-Translate a short Turkish sentence into English, copy the result, and repeat. Offline users retain input and receive a recoverable error. Cancelled requests cannot replace newer output. Mandatory translation functionality precedes history and speech.
+Translate a short Turkish sentence into English, copy the result, and repeat. Offline users retain input and receive a recoverable error. Cancelled requests cannot replace newer output. Mandatory translation functionality precedes optional history and speech. History and speech integrations are now implemented; manual acceptance of the UI, persistence across app restarts, and actual speech playback remains pending.
