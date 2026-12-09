@@ -22,3 +22,6 @@
 - Decision records:
 - Known limitations:
 - Next:
+
+## 2026-12-09 — Planning refinement
+PR #1 merged. Follow-up expands technical contracts, acceptance rules, UI events, provider verification, tests and submission gates. No code or tests introduced. Provider verification and Windows build remain pending.

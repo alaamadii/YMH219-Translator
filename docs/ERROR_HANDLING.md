@@ -24,3 +24,6 @@
 - Use cancellation tokens and `try/finally` for UI state reset.
 - Do not use fabricated fallback translation.
 - Automated error tests should use deterministic fake HTTP responses.
+
+## Exception mapping
+Infrastructure maps recoverable exceptions to typed failures. Distinguish caller cancellation from timeout. Malformed JSON or missing translatedText maps to InvalidResponse; HTTP 429 maps to RateLimited. Other unsuccessful responses map to provider/service failure. UI catches unexpected recoverable errors, shows generic feedback and restores controls. Never silently swallow errors or log private payloads.

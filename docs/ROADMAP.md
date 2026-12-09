@@ -4,7 +4,7 @@
 
 | Step | Planned branch | Deliverables | Status |
 |---|---|---|---|
-| 01 — Planning & Documentation | `docs/project-planning` | Detailed Markdown plans, traceability, architecture | In review |
+| 01 — Planning & Documentation | `docs/project-planning` | Detailed Markdown plans, traceability, architecture | Completed (PR #1 merged) |
 | 02 — Initialization | `chore/initialize-project` | Solution, projects, Git conventions, CI/test scaffold | Not started |
 | 03 — Core | `feat/core-domain` | Models, interfaces, input validator, language catalog | Not started |
 | 04 — API | `feat/translation-api` | Real async HTTP provider integration and fake HTTP tests | Not started |
@@ -22,3 +22,6 @@
 
 ## Workflow
 One feature branch/PR at a time, no direct writes to main after initialization, and no merging without explicit user approval. Update DEVELOPMENT.md, DECISIONS.md, REQUIREMENTS.md and TESTING.md on each phase.
+
+## Phase exit gates
+02: Windows build and starter tests, CI configured. 03: models/validation tested. 04: provider verified, live smoke test and deterministic failures tested. 05: responsive UI and offline demonstration. 06: optional features independently verified. 07: actual acceptance evidence. 08: screenshots, author details and README reviewed. Documentation alone cannot complete implementation gates.

@@ -22,3 +22,6 @@
 
 ## Implementation check
 Document verified versions in this file when STEP 02 begins. Pin packages only after compatibility checks, and record changes in DECISIONS.md.
+
+## Dependency policy
+Use built-in HTTP and JSON libraries. Pin test packages after successful restore. Record actual SDK version and compatible global.json roll-forward policy. Keep optional System.Speech Windows-specific. References: https://learn.microsoft.com/dotnet/desktop/winforms/ and https://learn.microsoft.com/dotnet/fundamentals/networking/http/httpclient-guidelines . Compatibility remains unverified.

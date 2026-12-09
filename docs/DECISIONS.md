@@ -42,3 +42,9 @@
 - **Context:** assignment grading includes README, Git history and ability to explain work.
 - **Choice:** keep planned/implemented/verified separate; no fabricated screenshots, metrics or passing tests.
 - **Consequences:** documents must be revised on every PR.
+
+## ADR-007 — Request ownership
+Proposed: one active request per form with cancellation and generation checks. Concurrent requests rejected for initial UI because stale results complicate behavior.
+
+## ADR-008 — Provider limits
+Proposed: verify actual provider limits before defining constants; character count may differ from UTF-8 byte count. Add boundary tests.

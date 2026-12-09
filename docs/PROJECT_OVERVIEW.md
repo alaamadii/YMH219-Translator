@@ -22,3 +22,6 @@ Each teacher-mandated requirement in [REQUIREMENTS.md](REQUIREMENTS.md) has actu
 
 ## Delivery
 Public GitHub repository and a GitHub profile URL submitted through Google Classroom. The supplied assignment sheet does not specify a due date. README must contain genuine screenshots, build/run instructions, limitations and student identification.
+
+## Release scenarios
+Translate a short Turkish sentence into English, copy the result, and repeat. Offline users retain input and receive a recoverable error. Cancelled requests cannot replace newer output. Mandatory translation functionality precedes history and speech.

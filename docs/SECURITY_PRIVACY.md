@@ -25,3 +25,6 @@ A third-party translation service may receive and retain submitted text accordin
 
 ## Submission verification
 Check `.gitignore`, commit history, screenshots and README for leaked keys, private translation text or false claims.
+
+## Data inventory and review
+Source text and pair: HTTPS only on Translate, never logged. Output: local display; optional history with clear preference. Credentials: environment or ignored config. Diagnostics: category/status only, never URI/query/body. Inspect diff for secrets, verify no requests on typing, verify history deletion and disabled-history behavior. Provider privacy terms remain pending.

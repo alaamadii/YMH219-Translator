@@ -29,3 +29,17 @@ Controls labeled, keyboard reachable, errors expressed in text, disabled state o
 
 ## Screenshots
 At least two genuine screenshots required before submission; suggested successful translation and error/offline state. Screenshots cannot be generated from mockups.
+
+## Event contract
+| Control | Event | Behavior |
+|---|---|---|
+| cmbSourceLanguage / cmbTargetLanguage | SelectedIndexChanged | Validate and invalidate stale output |
+| txtSourceText | TextChanged | Update counter and invalidate stale output |
+| btnTranslate | Click | Snapshot input and await service |
+| btnCancel | Click | Cancel active request |
+| btnSwapLanguages | Click | Swap languages and clear stale output |
+| btnCopy | Click | Copy successful output; handle clipboard failure |
+| btnClear | Click | Clear and reset |
+| MainForm | FormClosing | Cancel and prevent disposed-control updates |
+
+Use TableLayoutPanel, docking, keyboard navigation, read-only output and RTL text direction for Arabic.

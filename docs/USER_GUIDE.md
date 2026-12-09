@@ -25,3 +25,6 @@ Texts submitted for translation are sent to a third-party provider. Avoid enteri
 
 ## Installation, screenshots and troubleshooting
 Precise build/start steps and authentic screenshots will be added in implementation PRs. Consult [TROUBLESHOOTING.md](TROUBLESHOOTING.md) once verified.
+
+## Planned setup and example
+After initialization clone repository, check dotnet --info, restore/build, then run `dotnet run --project src/Translator.App`. These commands are not verified yet. Select English/Turkish, enter Hello, Translate, then Copy. Cancel slow requests; reconnect and retry offline errors. Optional history and speech instructions become final after implementation.
