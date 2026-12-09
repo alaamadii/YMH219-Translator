@@ -1,6 +1,6 @@
 # Testing Strategy and Evidence
 
-> **Phase 06 status:** Release build and all deterministic Core, Infrastructure, and App tests pass locally. Manual WinForms, history, live UI/provider, and actual speech playback acceptance remain pending.
+> **Phase 07 status:** Release build and all 58 deterministic Core, Infrastructure, and App tests pass locally. A limited empty-input UI check passed; full WinForms, history, live UI/provider, and actual speech playback acceptance remain pending.
 
 ## Layers
 - Unit tests for request validation, mapping of error states, language catalog, UI-independent logic.
@@ -100,3 +100,18 @@ Environment: Windows x64, .NET SDK 10.0.402.
 - `dotnet build Translator.slnx --configuration Release --no-restore` — passed; 0 warnings, 0 errors.
 - `dotnet test Translator.slnx --configuration Release --no-build` — passed; 52 tests total (21 Core, 22 Infrastructure, 9 App), 0 failed, 0 skipped.
 - Live MyMemory requests, WinForms UI acceptance, history across app restarts, manual corrupt-file recovery, actual speech playback, and screenshots — not performed.
+
+## Phase 07 automated tests
+The Infrastructure suite adds `MyMemoryTranslationServiceTests.TranslateAsync_MapsResponseBodyReadFailure`, which uses a fake `HttpContent` that throws `IOException` while the response body is read. It verifies the adapter returns `Network` without translation text. `MainFormTests.TypedProviderErrorsShowActionableFeedback` uses fixed typed failures to verify user-facing messages for timeout, rate limiting, provider rejection, invalid response, and unexpected errors. These tests are deterministic and do not call MyMemory.
+
+## Phase 07 command evidence
+Environment: Windows x64, .NET SDK 10.0.402.
+
+- `dotnet restore Translator.slnx` — passed; all projects up to date.
+- `dotnet build Translator.slnx --configuration Release --no-restore` — passed; 0 warnings, 0 errors.
+- `dotnet test Translator.slnx --configuration Release --no-build` — passed; 58 tests total (21 Core, 23 Infrastructure, 14 App), 0 failed, 0 skipped.
+- `dotnet test tests\Translator.Infrastructure.Tests\Translator.Infrastructure.Tests.csproj --configuration Release` — passed; 23 Infrastructure tests.
+- `dotnet test tests\Translator.App.Tests\Translator.App.Tests.csproj --configuration Release` — passed; 14 App tests.
+
+## Phase 07 manual checks and review
+The Release WinForms app was launched locally. Clicking Translate with empty input displayed the validation message; this input was rejected before the translation service call. No live provider check was conducted for Phase 07. Remaining manual checks include live UI translation, offline behavior, responsiveness/cancellation, history restart and corrupt-file recovery, actual speech playback, and screenshots. A focused source review found no production logging of translation text, request URIs, or credentials; it does not replace end-to-end acceptance or a formal security audit. PR #8 is open against `main`; CI status was not checked.

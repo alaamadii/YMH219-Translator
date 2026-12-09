@@ -1,7 +1,7 @@
 # Software Requirements Specification
 
 ## Source and status
-Derived from the three-page **Çok Dilli Sözlük ve Çeviri Uygulaması (API)** professor handout. Requirements below distinguish **Teacher required** from **Teacher optional** and **Engineering recommendation**. Translation, UI, local history, and speech integrations are implemented on their respective phases; manual end-to-end UI acceptance is still pending. Phase-specific evidence below must not be read as complete assignment acceptance.
+Derived from the three-page **Çok Dilli Sözlük ve Çeviri Uygulaması (API)** professor handout. Requirements below distinguish **Teacher required** from **Teacher optional** and **Engineering recommendation**. Translation, UI, local history, and speech integrations are implemented on their respective phases; Phase 07 adds focused error tests and privacy review. Manual end-to-end UI acceptance is still pending. Phase-specific evidence below must not be read as complete assignment acceptance.
 
 ## Functional requirements
 
@@ -80,4 +80,11 @@ PR #4 merged Core models, `ITranslationService`, typed errors, configurable `Lan
 - History tests use temporary directories and fixed data. Malformed JSON, unsupported schema versions, and interrupted writes are reported; save does not silently replace such data. Missing files are treated as empty history.
 - FR-11: `src/Translator.App/Speech/WindowsTextToSpeechService.cs` uses `System.Speech` and filters installed voices by language. The form passes only the successful translated output and selected target language. Speech is local; no API/network integration is used.
 - Microsoft Learn and NuGet documentation were checked 2026-12-09; `System.Speech` 11.0.1 restored and built for the Windows-targeted .NET 10 app. This Windows environment enumerated one enabled `en-US` voice and no Turkish voice; audio playback was not performed. See [DECISIONS.md](DECISIONS.md) and [TESTING.md](TESTING.md) for sources and evidence.
-- Automated Phase 06 validation: Release build succeeded with 0 warnings/errors; Release tests passed 52 tests (21 Core, 22 Infrastructure, 9 App). [PR #7](https://github.com/alaamadii/YMH219-Translator/pull/7) is open against `main`. Manual UI, history restart/corruption walkthrough, actual speech playback, and screenshots remain pending.
+- Automated Phase 06 validation: Release build succeeded with 0 warnings/errors; Release tests passed 52 tests (21 Core, 22 Infrastructure, 9 App). [PR #7](https://github.com/alaamadii/YMH219-Translator/pull/7) is merged into `main`. Manual UI, history restart/corruption walkthrough, actual speech playback, and screenshots remain pending.
+
+## Phase 07 traceability
+- Error handling: `MyMemoryTranslationServiceTests.TranslateAsync_MapsResponseBodyReadFailure` verifies a response-body `IOException` becomes a typed network failure with no translation. `MainFormTests.TypedProviderErrorsShowActionableFeedback` verifies understandable status for timeout, rate limit, provider rejection, invalid response, and unexpected typed errors.
+- Privacy review: production source inspection found no logging of submitted/translated text, request URIs, or credentials. This is a focused code review, not a penetration test or provider audit. Local history remains plaintext and user-controlled.
+- Release checks passed: 58 tests (21 Core, 23 Infrastructure, 14 App), 0 failed/skipped; build had 0 warnings/errors.
+- Manual UI evidence is limited to empty-input validation; no live provider check was used as Phase 07 validation. Offline behavior, responsive slow/cancel flows, history restart/corruption UI, audio playback, and screenshots remain pending.
+- [PR #8](https://github.com/alaamadii/YMH219-Translator/pull/8) is open against `main`; Phase 07 CI was not checked.

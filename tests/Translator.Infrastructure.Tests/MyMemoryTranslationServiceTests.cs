@@ -1,5 +1,6 @@
 using System.Net;
 using System.Text;
+using System.IO;
 using Translator.Core.Models;
 using Translator.Core.Services;
 using Translator.Infrastructure.Translation;
@@ -127,6 +128,23 @@ public sealed class MyMemoryTranslationServiceTests
     }
 
     [Fact]
+    public async Task TranslateAsync_MapsResponseBodyReadFailure()
+    {
+        var handler = new DelegateHandler((_, _) =>
+            Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+            {
+                Content = new FailingContent()
+            }));
+        using var client = CreateClient(handler);
+        var service = CreateService(client);
+
+        var result = await service.TranslateAsync(new("Hello", "en", "tr"));
+
+        Assert.Equal(TranslationError.Network, result.Error);
+        Assert.Null(result.TranslatedText);
+    }
+
+    [Fact]
     public async Task TranslateAsync_MapsCallerCancellation()
     {
         var sendStarted = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -193,5 +211,17 @@ public sealed class MyMemoryTranslationServiceTests
             HttpRequestMessage request,
             CancellationToken cancellationToken) =>
             responder(request, cancellationToken);
+    }
+
+    private sealed class FailingContent : HttpContent
+    {
+        protected override Task SerializeToStreamAsync(Stream stream, TransportContext? context) =>
+            Task.FromException(new IOException("Synthetic response-body read failure."));
+
+        protected override bool TryComputeLength(out long length)
+        {
+            length = 0;
+            return false;
+        }
     }
 }
