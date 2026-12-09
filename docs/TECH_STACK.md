@@ -25,3 +25,6 @@ Document verified versions in this file when STEP 02 begins. Pin packages only a
 
 ## Dependency policy
 Use built-in HTTP and JSON libraries. Pin test packages after successful restore. Record actual SDK version and compatible global.json roll-forward policy. Keep optional System.Speech Windows-specific. References: https://learn.microsoft.com/dotnet/desktop/winforms/ and https://learn.microsoft.com/dotnet/fundamentals/networking/http/httpclient-guidelines . Compatibility remains unverified.
+
+## Phase 02 configuration
+SDK baseline 10.0.100 with latestFeature roll-forward; Windows CI installs 10.0.x. Configured packages: Microsoft.NET.Test.Sdk 17.14.1, xunit 2.9.3, xunit.runner.visualstudio 3.1.4. Actions checkout/setup-dotnet/upload-artifact v4. These are selected versions, not locally verified. Local environment lacks dotnet; restore compatibility pending Windows CI.

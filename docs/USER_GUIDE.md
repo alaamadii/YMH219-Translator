@@ -28,3 +28,6 @@ Precise build/start steps and authentic screenshots will be added in implementat
 
 ## Planned setup and example
 After initialization clone repository, check dotnet --info, restore/build, then run `dotnet run --project src/Translator.App`. These commands are not verified yet. Select English/Turkish, enter Hello, Translate, then Copy. Cancel slow requests; reconnect and retry offline errors. Optional history and speech instructions become final after implementation.
+
+## Phase 02 setup
+On Windows with stable .NET 10 SDK, clone repository and run dotnet restore Translator.slnx, dotnet build Translator.slnx -c Release, dotnet test Translator.slnx -c Release, and dotnet run --project src/Translator.App. Only initialization shell is expected. Commands and GUI launch remain unverified locally.

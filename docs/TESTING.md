@@ -56,3 +56,6 @@ Use xUnit Arrange/Act/Assert. Fake HttpMessageHandler records URI and returns fi
 
 ## Manual acceptance
 On Windows build Release, launch, translate non-sensitive text, resize during delayed response, cancel, retry, disconnect network and retry. Record OS, SDK, date, expected and actual behavior. Capture genuine success and offline screenshots. Reconnect afterward. CI uses Windows runner and no live API dependency. No tests executed yet.
+
+## Phase 02 smoke tests
+Two tests per library check assembly identity and absence of forbidden assembly references (four planned executions). These are not translation tests; assembly metadata checks do not replace inspection of project references. Run dotnet restore Translator.slnx, dotnet build Translator.slnx -c Release --no-restore, dotnet test Translator.slnx -c Release --no-build. Actual counts/results pending CI; no local execution.

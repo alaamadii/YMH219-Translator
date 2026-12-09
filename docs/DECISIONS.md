@@ -48,3 +48,6 @@ Proposed: one active request per form with cancellation and generation checks. C
 
 ## ADR-008 — Provider limits
 Proposed: verify actual provider limits before defining constants; character count may differ from UTF-8 byte count. Add boundary tests.
+
+## ADR-009 — Initialization configuration
+Selected SLNX and .NET 10 baseline with latestFeature roll-forward to allow installed stable 10.0 feature bands. Shared props enable nullable, implicit usings and deterministic builds. Windows targeting enabled for compilation on other hosts; execution remains Windows-only. Windows CI is the verification path because local SDK is unavailable. Package compatibility remains pending. Standard Program/MainForm startup avoids unnecessary DI.

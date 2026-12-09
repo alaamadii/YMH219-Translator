@@ -25,3 +25,6 @@ Record Windows and .NET versions, reproducible steps, sanitized errors, expected
 4. Inspect sanitized response status/schema, not full URI.
 5. Reproduce UI issues using delayed fake service.
 6. Preserve corrupted history before recovery. These are planned procedures, not verified fixes.
+
+## Phase 02 setup checks
+If dotnet is missing, install stable .NET 10 SDK. Check dotnet --list-sdks and global.json roll-forward. For Windows targeting errors inspect EnableWindowsTargeting; GUI execution requires Windows. For NuGet or test discovery failures inspect restore output and test SDK packages. Inspect Windows CI logs before claiming success.

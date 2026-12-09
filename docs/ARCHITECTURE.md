@@ -114,3 +114,6 @@ Program.cs constructs one reusable HttpClient, provider adapter, validator and M
 - src/Translator.Core/Models/, Interfaces/, Validation/, Services/
 - src/Translator.Infrastructure/Translation/, Translation/Dto/, Persistence/
 - tests/Translator.Core.Tests/ and tests/Translator.Infrastructure.Tests/
+
+## Phase 02 scaffold
+Translator.slnx contains App (net10.0-windows), Core and Infrastructure (net10.0), and two net10.0 xUnit projects. App references Core and Infrastructure; Infrastructure references Core. Tests reference their respective libraries. Program initializes WinForms and runs MainForm. Assembly markers support smoke checks; no domain or API logic exists. Compilation pending CI.
