@@ -10,14 +10,14 @@
 - **Consequences:** slightly more files but clear OOP separation and deterministic tests.
 
 ## ADR-002 — MyMemory as initial provider
-- **Status:** Proposed, validation required
+- **Status:** Accepted for the current integration, with privacy caveat
 - **Context:** professor explicitly permits free/keyless service such as MyMemory.
 - **Options:** MyMemory, LibreTranslate, paid provider.
-- **Choice:** investigate MyMemory first; switch only if incompatibility or terms require.
-- **Consequences:** third-party uptime, quotas, supported languages and data privacy must be verified; document exact provider terms before implementation.
+- **Choice:** implement the teacher-listed, keyless MyMemory API for the current phase.
+- **Consequences:** terms warn that submitted segments may be retained long-term and processed with partners. The UI and README must clearly disclose this and warn against sensitive input. Only the `en|tr` pair has been manually verified; no other language is claimed.
 
 ## ADR-003 — Asynchronous HTTP and cancellation
-- **Status:** Planned
+- **Status:** Accepted
 - **Context:** UI must remain responsive; failures must be recoverable.
 - **Options:** synchronous HTTP, `HttpClient` + `async/await`.
 - **Choice:** injected `HttpClient` with `CancellationToken`.
@@ -47,10 +47,16 @@
 Proposed: one active request per form with cancellation and generation checks. Concurrent requests rejected for initial UI because stale results complicate behavior.
 
 ## ADR-008 — Provider limits
-Proposed: verify actual provider limits before defining constants; character count may differ from UTF-8 byte count. Add boundary tests.
+Accepted: enforce the official 500 UTF-8-byte limit for `q`; do not substitute character count. The official page reports 5,000 characters/day for anonymous usage and 50,000 characters/day with a valid email. No email or retry mechanism is configured. Add boundary tests and recheck terms if provider usage changes.
 
 ## ADR-009 — Initialization configuration
 Selected SLNX and .NET 10 baseline with latestFeature roll-forward to allow installed stable 10.0 feature bands. Shared props enable nullable, implicit usings and deterministic builds. Windows targeting enabled for compilation on other hosts; execution remains Windows-only. Windows CI is the verification path because local SDK is unavailable. Package compatibility remains pending. Standard Program/MainForm startup avoids unnecessary DI.
 
 ## ADR-010 — Provider-independent validation
 Inject supported languages and positive UTF-8 byte limit rather than hardcode unverified provider values. Reject identical languages, malformed Unicode and whitespace-only text. Preserve source text exactly, including whitespace for byte counting. Case-insensitive trimmed code lookup; callers use canonical catalog codes for provider requests. Typed result factories prevent successful blank text and failures carrying translations. Alternative: provider-specific constants in Core; rejected to preserve independence.
+
+## ADR-011 — Provider response evidence
+- **Status:** Accepted for the minimal observed contract
+- **Context:** The official API page does not specify a complete JSON response schema.
+- **Choice:** Parse only `responseStatus` and `responseData.translatedText`, fields observed in a non-sensitive live `en|tr` smoke response on 2026-12-09. Keep DTOs in Infrastructure; reject missing/invalid fields.
+- **Consequences:** This verifies only one response and pair. Do not claim a stable or exhaustive schema. Do not infer quota semantics from undocumented response fields; HTTP 429 is mapped to rate limiting.

@@ -26,4 +26,4 @@
 - Automated error tests should use deterministic fake HTTP responses.
 
 ## Exception mapping
-Infrastructure maps recoverable exceptions to typed failures. Distinguish caller cancellation from timeout. Malformed JSON or missing translatedText maps to InvalidResponse; HTTP 429 maps to RateLimited. Other unsuccessful responses map to provider/service failure. UI catches unexpected recoverable errors, shows generic feedback and restores controls. Never silently swallow errors or log private payloads.
+Implemented in `MyMemoryTranslationService`: caller cancellation maps to `Cancelled`; a finite `HttpClient` timeout maps to `Timeout`; `HttpRequestException` and response-stream `IOException` map to `Network`; HTTP 429 maps to `RateLimited`; other unsuccessful HTTP responses and non-200 provider statuses map to `ProviderRejected`; malformed JSON and missing/blank translated text map to `InvalidResponse`. Invalid requests map to `Validation` before HTTP is sent. The adapter does not swallow unexpected exceptions or log private payloads. User-facing messages and UI recovery remain Phase 05 work.
