@@ -35,3 +35,6 @@ Link each implemented required feature to a source path, manual/automated test r
 
 ## Deadline
 The attached professor handout leaves `Son Teslim` blank. Confirm via Classroom/course updates; do not assume a date.
+
+## Evidence plan
+Map mandatory requirements to source paths and actual test results. Capture docs/screenshots/01-successful-translation.png and 02-offline-error.png from running app. Verify README links, clean checkout build, public visibility and student number. Confirm deadline through official announcements. No evidence collected yet.

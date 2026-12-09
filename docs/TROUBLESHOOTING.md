@@ -17,3 +17,11 @@
 
 ## Report an issue
 Record Windows and .NET versions, reproducible steps, sanitized errors, expected/actual results and the PR/commit. Never share API keys or private translation text.
+
+## Diagnostic sequence
+1. Check Windows and dotnet --info.
+2. Restore/build and capture first actionable error.
+3. Check network/provider using non-sensitive input.
+4. Inspect sanitized response status/schema, not full URI.
+5. Reproduce UI issues using delayed fake service.
+6. Preserve corrupted history before recovery. These are planned procedures, not verified fixes.

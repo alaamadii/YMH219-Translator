@@ -105,3 +105,12 @@ The text submitted is transferred to an external provider. Avoid submitting sens
 
 ## Alternatives
 Direct calls from Form are easier initially but break assignment's service encapsulation goal. A heavy enterprise architecture adds no educational value. Keep thin Core/Infrastructure separation, with an ADR in [DECISIONS.md](DECISIONS.md).
+
+## Implementation contracts
+Program.cs constructs one reusable HttpClient, provider adapter, validator and MainForm. Core interfaces use Task and CancellationToken without UI types. Form owns request cancellation; cancel on close and avoid disposed controls. Snapshot inputs before await; only active request generation may update output or progress. Dispose application-owned resources at shutdown.
+
+## Source layout
+- src/Translator.App/Forms/MainForm.cs, MainForm.Designer.cs, Program.cs, optional Speech/
+- src/Translator.Core/Models/, Interfaces/, Validation/, Services/
+- src/Translator.Infrastructure/Translation/, Translation/Dto/, Persistence/
+- tests/Translator.Core.Tests/ and tests/Translator.Infrastructure.Tests/

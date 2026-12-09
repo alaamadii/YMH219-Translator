@@ -31,3 +31,6 @@ Local user-specific JSON under `Environment.SpecialFolder.LocalApplicationData`,
 
 ## State
 `Idle`, `Validating`, `Translating`, `Success`, `Failed`, `Cancelled`. Prevent late HTTP responses from overwriting newer state.
+
+## Concrete model contracts
+Use immutable request and language records. Result carries successful text or typed failure: Validation, Network, Timeout, Cancelled, RateLimited, ProviderRejected, InvalidResponse, Unexpected. Provider DTO fields nullable until validated. History uses versioned JSON envelope with schemaVersion and items; UTC timestamps, GUID IDs and Unicode. Reject unsupported versions without overwriting original file.

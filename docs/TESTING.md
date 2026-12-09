@@ -50,3 +50,9 @@ dotnet test --configuration Release
 
 ## Exit criteria
 Mandatory functional scenarios completed, actual test evidence recorded, two genuine application screenshots and a usable README. Hardware/voice and live network tests must not be falsely described as CI coverage.
+
+## Test implementation protocol
+Use xUnit Arrange/Act/Assert. Fake HttpMessageHandler records URI and returns fixed fixtures; cancellation-aware delayed handler tests cancellation. Assert zero requests for invalid input, Unicode query encoding and typed errors for 429/500/malformed JSON.
+
+## Manual acceptance
+On Windows build Release, launch, translate non-sensitive text, resize during delayed response, cancel, retry, disconnect network and retry. Record OS, SDK, date, expected and actual behavior. Capture genuine success and offline screenshots. Reconnect afterward. CI uses Windows runner and no live API dependency. No tests executed yet.

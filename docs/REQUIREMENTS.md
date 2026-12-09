@@ -47,3 +47,6 @@ At implementation time update each row with real source file paths, test names, 
 
 ## Delivery caveat
 The professor's PDF leaves **Son Teslim** blank; do not invent a date.
+
+## Acceptance and traceability
+FR-01/13: blank or invalid input sends zero requests (TC-02/03). FR-02: delayed response allows repaint and displays actual output (TC-01/11). FR-04/06: offline failure preserves input and resets progress (TC-04–08). FR-05: inspect MainForm for absence of HTTP and JSON logic. FR-12/14: cancelled request cannot overwrite newer result (TC-09/10). FR-08/09: enabled history survives restart and deletion persists (TC-13/14). FR-11: missing voice is recoverable (TC-15). Record source path, test ID, actual result and commit for each requirement.

@@ -41,3 +41,9 @@ Conceptual request: `?q=Hello&langpair=en%7Ctr`; URL-encode parameters with the 
 
 ## Testing
 Automated tests must use a fake `HttpMessageHandler` and fixed response fixtures; do not depend on network or provider availability. Perform a clearly marked separate live API smoke test only after implementation.
+
+## Concrete contract
+Illustrative request: GET /get?q=Hello%20world&langpair=en%7Ctr. Encode each parameter once. Synthetic fixture: `{"responseData":{"translatedText":"Merhaba dünya"},"responseStatus":200}`. Validate HTTP status, deserialize DTO, validate provider status and translated text. Distinguish cancellation from timeout. Never log request URI because it contains text.
+
+## Verification gate
+Consult https://mymemory.translated.net/doc/spec.php before implementation; record checked date, supported pairs, UTF-8 byte limit, quota, attribution, terms and privacy. Do not guess limits. Use non-sensitive input for live smoke test.
