@@ -3,14 +3,14 @@
 **Course:** Nesne Tabanlı Programlama (YMH 219) — Fırat University  
 **Assignment:** Çok Dilli Sözlük ve Çeviri Uygulaması (API)  
 **Student:** Alaa Madi  
-**Status:** Translation, optional user-controlled history, and local speech integrations are implemented. Manual application acceptance and final submission evidence remain pending.
+**Status:** Translation, optional user-controlled history, and local speech integrations are implemented. Phase 07 adds focused error-path tests and privacy review; full manual acceptance and final submission evidence remain pending.
 
 ## Project objective
 Build a C#/.NET Windows Forms desktop application that translates user-entered text between selected languages through a real translation web API. The assignment focuses on `HttpClient`, `async/await`, JSON parsing with `System.Text.Json`, UI responsiveness, service encapsulation, and recoverable network errors.
 
 ## Feature status
 - **Implemented:** Core translation contracts and validation; asynchronous MyMemory adapter; WinForms language selection, translation, cancellation and error feedback; optional explicit local history save/view/delete; local Windows text-to-speech for a compatible installed voice.
-- **Verified automatically:** Release build and deterministic Core, Infrastructure, and App tests. Automated tests use fixed data and fakes; they do not call MyMemory, require audio hardware, or depend on an installed voice.
+- **Verified automatically:** Release build and 58 deterministic Core, Infrastructure, and App tests. Automated tests use fixed data and fakes; they do not call MyMemory, require audio hardware, or depend on an installed voice.
 - **Manual acceptance pending:** Exercise the WinForms UI, live translation, history across app restarts, corrupt-file recovery, and speech playback; verify offline behavior and responsiveness; capture genuine screenshots.
 
 ## Technology
@@ -64,4 +64,4 @@ No authentic application screenshots exist yet. At least **two real screenshots*
 **Alaa Madi** — student number **to be added by the student** before final submission.
 
 ## Development status
-Phases 01–05 are merged, including WinForms PR #6. Phase 06 is implemented on `feat/history-and-enhancements` and proposed in [PR #7](https://github.com/alaamadii/YMH219-Translator/pull/7); it has not been merged. See [docs/ROADMAP.md](docs/ROADMAP.md) and [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for validation and outstanding manual acceptance.
+Phases 01–06 are merged, including optional history and local speech in [PR #7](https://github.com/alaamadii/YMH219-Translator/pull/7). Phase 07 quality work is on `fix/quality-and-testing`; focused automated checks pass, while full manual acceptance remains pending. See [docs/ROADMAP.md](docs/ROADMAP.md) and [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for evidence and outstanding acceptance work.

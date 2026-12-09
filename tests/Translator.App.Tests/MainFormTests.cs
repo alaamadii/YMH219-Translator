@@ -57,6 +57,27 @@ public class MainFormTests
             form.StatusMessage);
     }
 
+    [Theory]
+    [InlineData(TranslationError.Timeout, "MyMemory did not respond in time. Try again later.")]
+    [InlineData(TranslationError.RateLimited, "MyMemory's rate limit was reached. Wait before trying again.")]
+    [InlineData(TranslationError.ProviderRejected, "MyMemory could not translate this request. Try again later.")]
+    [InlineData(TranslationError.InvalidResponse, "MyMemory returned an invalid response. Try again later.")]
+    [InlineData(TranslationError.Unexpected, "An unexpected translation error occurred. Please try again.")]
+    public async Task TypedProviderErrorsShowActionableFeedback(
+        TranslationError error,
+        string expectedMessage)
+    {
+        var service = new FixedTranslationService(TranslationResult.Failure(error));
+        using var form = CreateForm(service);
+        form.SourceTextInput.Text = "hello";
+
+        await form.TranslateCurrentInputAsync();
+
+        Assert.Equal("hello", form.SourceTextInput.Text);
+        Assert.Empty(form.OutputText);
+        Assert.Equal(expectedMessage, form.StatusMessage);
+    }
+
     [Fact]
     public async Task EditedRequestCannotBeOverwrittenByAnOlderResponse()
     {

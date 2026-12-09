@@ -1,6 +1,6 @@
 # Development Roadmap
 
-> Current status: Phases 01–05 are merged. Phase 06 history and local speech integrations are implemented and pass deterministic tests on `feat/history-and-enhancements`; manual feature acceptance remains pending.
+> Current status: Phases 01–06 are merged. Phase 07 focused quality checks are implemented and pass locally; full manual acceptance remains pending.
 
 | Step | Planned branch | Deliverables | Status |
 |---|---|---|---|
@@ -9,8 +9,8 @@
 | 03 — Core | `feat/core-domain` | Models, interfaces, input validator, language catalog | Merged (PR #4) |
 | 04 — API | `feat/translation-api` | Real async HTTP provider integration and fake HTTP tests | Merged (PR #5; `857ef72`) |
 | 05 — UI | `feat/translator-ui` | WinForms inputs, output, responsiveness, failures | Merged (PR #6); manual UI acceptance pending |
-| 06 — Optional enhancements | `feat/history-and-enhancements` | Explicit local JSON history, Windows TTS where supported | Implemented; Release build/tests pass; PR #7 open; manual UI/voice acceptance pending |
-| 07 — Quality | `fix/quality-and-testing` | Error tests, security review, manual tests | Not started |
+| 06 — Optional enhancements | `feat/history-and-enhancements` | Explicit local JSON history, Windows TTS where supported | Merged (PR #7); manual UI/voice acceptance pending |
+| 07 — Quality | `fix/quality-and-testing` | Error tests, security review, manual tests | Focused tests and privacy review complete; limited UI validation; full acceptance pending |
 | 08 — Submission | `docs/final-submission` | Genuine screenshots, README, evidence and checklist | Not started |
 
 ## Dependencies
@@ -40,4 +40,7 @@ The Infrastructure adapter validates input and configured language codes, perfor
 The WinForms form provides English/Turkish selectors, text input and output, UTF-8 byte feedback, validation and typed error messages, cancellation, input/close cancellation, stale-response protection, and an external-service privacy notice. A finite-timeout `HttpClient` and `MyMemoryTranslationService` are composed in `Program`. Deterministic App tests cover typing/empty input, network failure, cancellation on input edit/close, and stale-result rejection. PR #6 is merged; manual UI acceptance, live translation through the UI, offline demonstration, and screenshots remain pending.
 
 ## Phase 06 status
-`feat/history-and-enhancements` adds explicit-only history saves, a LocalAppData versioned JSON repository, history viewing and confirmed deletion, and local Windows speech through the verified `System.Speech` package. Save refuses to overwrite malformed, unsupported, or interrupted history data; clear history is the explicit delete/recovery path. Speech selects an installed voice with the same language code family as the translation target and reports missing/unavailable voices. Deterministic tests use temporary directories and fake services; they do not depend on network, audio hardware, or installed voices. `dotnet restore Translator.slnx` passed, Release build passed with 0 warnings/errors, and Release tests passed 52 tests (21 Core, 22 Infrastructure, 9 App). This environment lists an enabled `en-US` voice and no Turkish voice; audio playback and app-level voice behavior have not been manually tested. [PR #7](https://github.com/alaamadii/YMH219-Translator/pull/7) is open against `main`; manual UI/history/speech acceptance and screenshots remain outstanding.
+`feat/history-and-enhancements` adds explicit-only history saves, a LocalAppData versioned JSON repository, history viewing and confirmed deletion, and local Windows speech through the verified `System.Speech` package. Save refuses to overwrite malformed, unsupported, or interrupted history data; clear history is the explicit delete/recovery path. Speech selects an installed voice with the same language code family as the translation target and reports missing/unavailable voices. Deterministic tests use temporary directories and fake services; they do not depend on network, audio hardware, or installed voices. `dotnet restore Translator.slnx` passed, Release build passed with 0 warnings/errors, and Release tests passed 52 tests (21 Core, 22 Infrastructure, 9 App). This environment lists an enabled `en-US` voice and no Turkish voice; audio playback and app-level voice behavior have not been manually tested. [PR #7](https://github.com/alaamadii/YMH219-Translator/pull/7) is merged into `main`; manual UI/history/speech acceptance and screenshots remain outstanding.
+
+## Phase 07 status
+The `fix/quality-and-testing` branch adds deterministic coverage for response-body I/O failures mapping to `Network` and for UI feedback for timeout, rate limit, provider rejection, invalid response, and unexpected typed errors. A code review checked production projects for logging of submitted/translated text, request URIs, and credentials; no such logging or credentials were found. Release validation passed with 58 tests (21 Core, 23 Infrastructure, 14 App), 0 failed or skipped, and a build with 0 warnings/errors. A local UI check confirmed empty-input validation without sending a request. Live provider, full translation workflow, offline demonstration, history restart/corruption walkthrough, speech playback, and screenshots remain pending. See [TESTING.md](TESTING.md).

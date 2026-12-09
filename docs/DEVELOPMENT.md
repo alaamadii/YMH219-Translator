@@ -67,4 +67,15 @@ PR #4 merged. Added immutable request/language models, typed result/error, async
 - **Privacy:** Translation history is written only after explicit user action under LocalAppData. Malformed, unsupported, or interrupted history data is not silently replaced; confirmed Clear history deletes it. Neither source nor translated text is logged. Speech receives translated output only and stays local.
 - **Manual acceptance pending:** App launch and feature walkthrough; history across app restarts and corrupt-file recovery; actual speech playback for an available voice; offline UI test; screenshots.
 - **Commit:** `66e1e91` (implementation and phase documentation).
-- **PR:** [#7](https://github.com/alaamadii/YMH219-Translator/pull/7) — open against `main`; no merge performed.
+- **PR:** [#7](https://github.com/alaamadii/YMH219-Translator/pull/7) — merged into `main` (`564a7b8`).
+
+## Phase 07 — Quality and acceptance
+- **Branch:** `fix/quality-and-testing`
+- **Base:** `origin/main` at `564a7b8`, including merged PR #7.
+- **Scope:** focused deterministic error-path tests, privacy review, and limited manual UI validation. Phase 08 submission work remains out of scope.
+- **Gaps addressed:** added a fake response-content failure test for the adapter's `IOException` to `Network` mapping; added App tests for typed timeout, rate-limit, provider-rejection, invalid-response, and unexpected-error feedback.
+- **Privacy review:** searched production App/Core/Infrastructure source for logging, URI/content logging, and credentials. No logging of submitted or translated text, request URIs, or credentials was found. History remains opt-in plaintext under LocalAppData; speech remains local.
+- **Validation:** `dotnet restore Translator.slnx` passed; `dotnet build Translator.slnx --configuration Release --no-restore` passed with 0 warnings/errors; `dotnet test Translator.slnx --configuration Release --no-build` passed 58 tests (21 Core, 23 Infrastructure, 14 App), 0 failed/skipped. Targeted Infrastructure and App test commands also passed 23 and 14 tests.
+- **Manual UI:** launched the Release app and verified that Translate with empty input shows the validation message without sending a request. No phase live-provider test was performed. Full live translation, offline behavior, UI responsiveness/cancellation, history restart/corruption, speech playback, and screenshots remain pending.
+- **CI:** no Phase 07 CI result has been checked.
+- **PR:** to be opened against `main` after final review.

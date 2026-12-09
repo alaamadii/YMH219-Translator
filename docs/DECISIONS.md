@@ -41,7 +41,7 @@
 - **Status:** Accepted
 - **Context:** assignment grading includes README, Git history and ability to explain work.
 - **Choice:** keep planned/implemented/verified separate; no fabricated screenshots, metrics or passing tests.
-- **Consequences:** documents must be revised on every PR.
+- **Consequences:** documents must be revised on every PR. Phase 07 records exact automated and manual evidence separately; a focused UI check or passing unit tests do not close the remaining end-to-end acceptance gaps.
 
 ## ADR-007 — Request ownership
 - **Status:** Accepted and implemented
