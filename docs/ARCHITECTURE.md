@@ -9,29 +9,30 @@ Use a small layered architecture with dependency direction toward Core, and infr
 flowchart TD
   UI["Translator.App (WinForms)"] --> CORE["Translator.Core (models, validation, interfaces)"]
   UI --> INFRA["Translator.Infrastructure (adapters)"]
+  UI --> SPEECH["System.Speech (local Windows voices)"]
   INFRA --> CORE
   INFRA --> API["Translation API (MyMemory)"]
-  INFRA --> STORE["Local JSON history (optional)"]
+  INFRA --> STORE["Local JSON history"]
   TEST["Translator.Tests"] --> CORE
   TEST --> INFRA
 ```
 
 ## Intended projects
-- `Translator.App`: `net10.0-windows`, UI, dependency wiring, translation status and friendly error presentation.
-- `Translator.Core`: `net10.0`, `TranslationRequest`, `TranslationResult`, `Language`, validation, `ITranslationService`, optional `IHistoryRepository`.
+- `Translator.App`: `net10.0-windows`, UI, dependency wiring, translation status, friendly errors, and Windows-specific speech integration.
+- `Translator.Core`: `net10.0`, `TranslationRequest`, `TranslationResult`, `TranslationHistoryItem`, `Language`, validation, `ITranslationService`, `IHistoryRepository`, and `ITextToSpeechService`.
 - `Translator.Infrastructure`: `net10.0`, HTTP translation client, provider-specific DTOs, local JSON repository. Platform-specific TTS should remain in `Translator.App` or a separate Windows-only adapter to avoid contaminating Core.
 - `Translator.Tests`: `net10.0`, deterministic unit tests and fake HTTP handler-based integration tests.
 These project names and references are in the current solution.
 
 ## Responsibilities and boundaries
-- **MainForm**: displays text/language controls, validates input, starts/cancels requests, and displays typed status; does not construct API URLs or parse JSON.
+- **MainForm**: displays text/language controls, validates input, starts/cancels requests, displays typed status, and invokes explicit history/speech actions; does not construct API URLs, parse provider JSON, or access files.
 - **TranslationValidator**: confirms supported language pair, required text and configured input size.
 - **ITranslationService**: asynchronous `TranslateAsync(TranslationRequest, CancellationToken)`; implementation owns provider-specific HTTP behavior.
 - **MyMemoryTranslationService**: creates an encoded HTTP request, uses injected `HttpClient`, validates requests against a configured catalog, and checks HTTP/provider status and JSON fields.
 - **LanguageCatalog**: defines configured supported codes. The App configures English (`en`) and Turkish (`tr`); only the `en|tr` direction has a manual live smoke check.
-- **JsonHistoryRepository (optional)**: persists explicitly enabled, successful translations under user-local data with safe file handling.
-- **HistoryForm (optional)**: displays prior translations without contacting remote provider.
-- **Speech adapter (optional)**: uses installed Windows voices, reports unavailable voices.
+- **JsonHistoryRepository**: stores history under the user's LocalAppData only after explicit save. Versioned JSON parsing and file replacement remain in Infrastructure; malformed or unsupported data is not overwritten.
+- **HistoryForm**: displays saved entries and provides a confirmed clear action; it does not contact the translation provider.
+- **WindowsTextToSpeechService**: uses installed Windows voices matching the target language and speaks translated output locally; reports missing or unavailable voices.
 
 ## Sequence — real translation
 ```mermaid
@@ -107,7 +108,7 @@ The text submitted is transferred to an external provider. Avoid submitting sens
 Direct calls from Form are easier initially but break assignment's service encapsulation goal. A heavy enterprise architecture adds no educational value. Keep thin Core/Infrastructure separation, with an ADR in [DECISIONS.md](DECISIONS.md).
 
 ## Implementation contracts
-`Program` creates one reusable finite-timeout `HttpClient`, provider adapter, configured catalog and `MainForm`. Core interfaces use Task and CancellationToken without UI types. The Form owns request cancellation, cancels on close/input change, and uses request versions to prevent stale updates. It snapshots input before awaiting and disposes request tokens; on close, it waits for an active call to finish before the app disposes its HttpClient.
+`Program` creates one reusable finite-timeout `HttpClient`, provider adapter, configured catalog, LocalAppData history repository, Windows speech adapter, and `MainForm`. Core interfaces use Task and CancellationToken without UI types. The Form owns request cancellation, cancels on close/input change, and uses request versions to prevent stale updates. It snapshots input before awaiting and disposes request tokens; on close, it waits for an active call to finish before the app disposes its HttpClient.
 
 ## Source layout
 - src/Translator.App/Forms/MainForm.cs, MainForm.Designer.cs, Program.cs, optional Speech/
@@ -125,4 +126,7 @@ Models/Language.cs, TranslationRequest.cs, TranslationResult.cs, TranslationErro
 `Translator.Infrastructure.Translation.MyMemoryTranslationService` implements the Core interface using an injected finite-timeout `HttpClient`. Provider DTOs parse the verified response fields. The service validates requests before sending, maps network, timeout, cancellation, HTTP/provider and JSON failures to `TranslationError`, and never logs translation content.
 
 ## Phase 05 WinForms integration
-`Program` configures only English/Turkish, creates the reusable finite-timeout HTTP client and service, then injects the service and catalog into `MainForm`. The Form provides language selection, input/output, byte count, validation, privacy disclosure, cancellation and user-facing error states. UI orchestration tests use a deterministic fake service; manual UI acceptance is pending.
+`Program` configures only English/Turkish, creates the reusable finite-timeout HTTP client and service, then injects the service and catalog into `MainForm`. The Form provides language selection, input/output, byte count, validation, privacy disclosure, cancellation and user-facing error states. UI orchestration tests use a deterministic fake service; PR #6 is merged and manual UI acceptance remains pending.
+
+## Phase 06 history and speech integration
+`Program` composes `JsonHistoryRepository` at `%LocalAppData%\YMH219-Translator\translation-history.json` and a `WindowsTextToSpeechService`. `MainForm` creates a history item only after a successful translation and explicit Save action; `HistoryForm` loads entries and requires confirmation before deleting the history file. JSON DTOs, version checks, and file operations stay in Infrastructure. The speech adapter stays in the Windows App and uses `System.Speech` 11.0.1; Core contains only platform-neutral contracts. The adapter enumerates installed voices and matches the selected language's two-letter language family. App tests use fake history and speech services, while repository tests use isolated temporary directories. Manual UI, history restart, and audible speech checks remain pending.

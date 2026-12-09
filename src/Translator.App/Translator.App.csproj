@@ -6,6 +6,7 @@
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="System.Speech" Version="11.0.1" />
     <ProjectReference Include="../Translator.Core/Translator.Core.csproj" />
     <ProjectReference Include="../Translator.Infrastructure/Translator.Infrastructure.csproj" />
   </ItemGroup>

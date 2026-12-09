@@ -1,6 +1,6 @@
 # Development Roadmap
 
-> Current status: Phases 01–04 are merged. Phase 05 WinForms workflow is implemented on its feature branch; manual UI acceptance and submission evidence remain.
+> Current status: Phases 01–05 are merged. Phase 06 history and local speech integrations are implemented and pass deterministic tests on `feat/history-and-enhancements`; manual feature acceptance remains pending.
 
 | Step | Planned branch | Deliverables | Status |
 |---|---|---|---|
@@ -8,8 +8,8 @@
 | 02 — Initialization | `chore/initialize-project` | Solution, projects, Git conventions, CI/test scaffold | Merged (PR #3) |
 | 03 — Core | `feat/core-domain` | Models, interfaces, input validator, language catalog | Merged (PR #4) |
 | 04 — API | `feat/translation-api` | Real async HTTP provider integration and fake HTTP tests | Merged (PR #5; `857ef72`) |
-| 05 — UI | `feat/translator-ui` | WinForms inputs, output, responsiveness, failures | Implemented; PR #6 open; manual UI acceptance pending |
-| 06 — Optional enhancements | `feat/history-and-enhancements` | JSON history, TTS where supported | Not started |
+| 05 — UI | `feat/translator-ui` | WinForms inputs, output, responsiveness, failures | Merged (PR #6); manual UI acceptance pending |
+| 06 — Optional enhancements | `feat/history-and-enhancements` | Explicit local JSON history, Windows TTS where supported | Implemented; Release build/tests pass; PR pending; manual UI/voice acceptance pending |
 | 07 — Quality | `fix/quality-and-testing` | Error tests, security review, manual tests | Not started |
 | 08 — Submission | `docs/final-submission` | Genuine screenshots, README, evidence and checklist | Not started |
 
@@ -25,7 +25,7 @@
 One feature branch/PR at a time, no direct writes to main after initialization, and no merging without explicit user approval. Update DEVELOPMENT.md, DECISIONS.md, REQUIREMENTS.md and TESTING.md on each phase.
 
 ## Phase exit gates
-02: Windows build and starter tests, CI configured. 03: models/validation tested. 04: endpoint, limits and terms checked; one live pair smoke-tested; deterministic adapter failures tested. Full provider schema and language coverage remain unverified. 05: responsive UI and offline demonstration. 06: optional features independently verified. 07: actual acceptance evidence. 08: screenshots, author details and README reviewed. Documentation alone cannot complete implementation gates.
+02: Windows build and starter tests, CI configured. 03: models/validation tested. 04: endpoint, limits and terms checked; one live pair smoke-tested; deterministic adapter failures tested. Full provider schema and language coverage remain unverified. 05: responsive UI and offline demonstration. 06: history repository and UI orchestration tests pass; confirm actual app restart, corrupt-file recovery, and available local voice behavior manually. 07: actual acceptance evidence. 08: screenshots, author details and README reviewed. Documentation alone cannot complete implementation gates.
 
 ## Phase 02 status
 Initialization is merged in PR #3. The Phase 04 full restore/build/test results are recorded in [TESTING.md](TESTING.md).
@@ -37,4 +37,7 @@ Core implementation is merged in PR #4. Phase 04 verified the documented 500-byt
 The Infrastructure adapter validates input and configured language codes, performs asynchronous HTTP requests, parses the observed response fields, and maps expected provider failures. Automated tests are deterministic. PR #5 is merged; its Windows CI passed. The adapter is wired into the Phase 05 WinForms workflow.
 
 ## Phase 05 status
-The WinForms form provides English/Turkish selectors, text input and output, UTF-8 byte feedback, validation and typed error messages, cancellation, input/close cancellation, stale-response protection, and an external-service privacy notice. A finite-timeout `HttpClient` and `MyMemoryTranslationService` are composed in `Program`. Deterministic App tests cover typing/empty input, a network failure, cancellation on input edit/close, and stale-result rejection. PR #6 is open; manual UI acceptance, live translation through the UI, offline demonstration, and screenshots remain pending.
+The WinForms form provides English/Turkish selectors, text input and output, UTF-8 byte feedback, validation and typed error messages, cancellation, input/close cancellation, stale-response protection, and an external-service privacy notice. A finite-timeout `HttpClient` and `MyMemoryTranslationService` are composed in `Program`. Deterministic App tests cover typing/empty input, network failure, cancellation on input edit/close, and stale-result rejection. PR #6 is merged; manual UI acceptance, live translation through the UI, offline demonstration, and screenshots remain pending.
+
+## Phase 06 status
+`feat/history-and-enhancements` adds explicit-only history saves, a LocalAppData versioned JSON repository, history viewing and confirmed deletion, and local Windows speech through the verified `System.Speech` package. Save refuses to overwrite malformed, unsupported, or interrupted history data; clear history is the explicit delete/recovery path. Speech selects an installed voice with the same language code family as the translation target and reports missing/unavailable voices. Deterministic tests use temporary directories and fake services; they do not depend on network, audio hardware, or installed voices. `dotnet restore Translator.slnx` passed, Release build passed with 0 warnings/errors, and Release tests passed 52 tests (21 Core, 22 Infrastructure, 9 App). This environment lists an enabled `en-US` voice and no Turkish voice; audio playback and app-level voice behavior have not been manually tested. Phase 06 PR is pending; manual UI/history/speech acceptance and screenshots remain outstanding.

@@ -24,11 +24,11 @@
 - **Consequences:** careful UI state handling and stale-response protection needed.
 
 ## ADR-004 — JSON file for optional history
-- **Status:** Planned
+- **Status:** Accepted and implemented
 - **Context:** optional persistent history, no backend required.
 - **Options:** no history, JSON, database.
-- **Choice:** optional per-user LocalAppData JSON, not automatically enabled without user expectation.
-- **Consequences:** corruption, privacy and deletion paths require explicit handling.
+- **Choice:** schema-versioned JSON under the current user's LocalAppData. Persist only after the user selects **Save translation**; provide a History window and confirmed **Clear history** action.
+- **Consequences:** the file contains plaintext translation content and is accessible to users with access to that Windows profile. Missing files are treated as empty; malformed, unsupported, or interrupted data is reported and never silently overwritten. Clearing is the explicit deletion/recovery path.
 
 ## ADR-005 — Windows Forms with .NET 10
 - **Status:** Accepted and implemented
@@ -62,3 +62,13 @@ Inject supported languages and positive UTF-8 byte limit rather than hardcode un
 - **Context:** The official API page does not specify a complete JSON response schema.
 - **Choice:** Parse only `responseStatus` and `responseData.translatedText`, fields observed in a non-sensitive live `en|tr` smoke response on 2026-12-09. Keep DTOs in Infrastructure; reject missing/invalid fields.
 - **Consequences:** This verifies only one response and pair. Do not claim a stable or exhaustive schema. Do not infer quota semantics from undocumented response fields; HTTP 429 is mapped to rate limiting.
+
+## ADR-012 — Local Windows text-to-speech
+- **Status:** Accepted and implemented; device-level playback is not yet verified
+- **Context:** spoken translation is an optional assignment feature. It must not send text to another external service or place Windows-specific dependencies in Core.
+- **Verification checked 2026-12-09:**
+  - [Microsoft Learn: SpeechSynthesizer](https://learn.microsoft.com/en-us/dotnet/api/system.speech.synthesis.speechsynthesizer?view=net-10.0-pp) documents the .NET speech synthesizer API.
+  - [Microsoft Learn: GetInstalledVoices](https://learn.microsoft.com/en-us/dotnet/api/system.speech.synthesis.speechsynthesizer.getinstalledvoices?view=net-10.0-pp) documents enumerating installed voices.
+  - [NuGet: System.Speech](https://www.nuget.org/packages/System.Speech) lists version 11.0.1 as Windows-only and compatible with .NET 10. The package page notes it is provided mainly for compatibility and does not accept new features. Restore and Release build succeeded in this repository.
+- **Choice:** Keep `ITextToSpeechService` in Core and the `System.Speech` implementation in the Windows Forms App. Select an enabled installed voice matching the translation target's two-letter language code; speak only the successful translated output; report no compatible voice or unavailable speech.
+- **Consequences:** Runtime voice availability varies by Windows installation. The current environment enumerated an enabled `en-US` voice and no Turkish voice; this does not verify audible playback. Automated tests use a fake speech service and do not require voices or audio hardware.

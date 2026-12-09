@@ -3,6 +3,7 @@ using Translator.App.Forms;
 using Translator.Core.Interfaces;
 using Translator.Core.Models;
 using Translator.Core.Services;
+using System.IO;
 using System.Windows.Forms;
 using Xunit;
 
@@ -20,7 +21,7 @@ public class MainFormTests
     public async Task EmptyInputShowsValidationWithoutCallingService()
     {
         var service = new PendingTranslationService();
-        using var form = new MainForm(service, Catalog());
+        using var form = CreateForm(service);
 
         await form.TranslateCurrentInputAsync();
 
@@ -32,7 +33,7 @@ public class MainFormTests
     public void TypingDoesNotStartANetworkRequest()
     {
         var service = new PendingTranslationService();
-        using var form = new MainForm(service, Catalog());
+        using var form = CreateForm(service);
 
         form.SourceTextInput.Text = "private text";
 
@@ -44,7 +45,7 @@ public class MainFormTests
     {
         var service = new FixedTranslationService(
             TranslationResult.Failure(TranslationError.Network));
-        using var form = new MainForm(service, Catalog());
+        using var form = CreateForm(service);
         form.SourceTextInput.Text = "hello";
 
         await form.TranslateCurrentInputAsync();
@@ -60,7 +61,7 @@ public class MainFormTests
     public async Task EditedRequestCannotBeOverwrittenByAnOlderResponse()
     {
         var service = new PendingTranslationService();
-        using var form = new MainForm(service, Catalog());
+        using var form = CreateForm(service);
 
         form.SourceTextInput.Text = "older request";
         var olderRequest = form.TranslateCurrentInputAsync();
@@ -89,7 +90,11 @@ public class MainFormTests
     public async Task ClosingCancelsActiveRequestAndIgnoresItsLateResult()
     {
         var service = new PendingTranslationService();
-        using var form = new TestMainForm(service, Catalog());
+        using var form = new TestMainForm(
+            service,
+            Catalog(),
+            new FakeHistoryRepository(),
+            new FakeTextToSpeechService());
         form.SourceTextInput.Text = "pending request";
         var translation = form.TranslateCurrentInputAsync();
         var request = service.Requests.Single();
@@ -105,6 +110,90 @@ public class MainFormTests
         Assert.Empty(form.OutputText);
         Assert.Equal("Cancelling translation before closing...", form.StatusMessage);
     }
+
+    [Fact]
+    public async Task SuccessfulTranslationIsPersistedOnlyAfterExplicitSave()
+    {
+        var history = new FakeHistoryRepository();
+        var service = new FixedTranslationService(
+            TranslationResult.Success("Merhaba", "MyMemory", "en", "tr"));
+        using var form = CreateForm(service, history);
+        form.SourceTextInput.Text = "hello";
+
+        await form.TranslateCurrentInputAsync();
+
+        Assert.Empty(history.Items);
+        await form.SaveCurrentTranslationToHistoryAsync();
+
+        var savedItem = Assert.Single(history.Items);
+        Assert.Equal("hello", savedItem.SourceText);
+        Assert.Equal("Merhaba", savedItem.TranslatedText);
+        Assert.Equal("en", savedItem.SourceLanguageCode);
+        Assert.Equal("tr", savedItem.TargetLanguageCode);
+        Assert.Equal("Translation saved locally.", form.StatusMessage);
+    }
+
+    [Fact]
+    public async Task InvalidHistoryFileShowsFeedbackAndIsNotReportedAsSaved()
+    {
+        var history = new FakeHistoryRepository
+        {
+            SaveFailure = new InvalidDataException("Malformed file")
+        };
+        var service = new FixedTranslationService(
+            TranslationResult.Success("Merhaba", "MyMemory", "en", "tr"));
+        using var form = CreateForm(service, history);
+        form.SourceTextInput.Text = "hello";
+
+        await form.TranslateCurrentInputAsync();
+        await form.SaveCurrentTranslationToHistoryAsync();
+
+        Assert.Empty(history.Items);
+        Assert.Contains("damaged or from an unsupported version", form.StatusMessage);
+    }
+
+    [Fact]
+    public async Task ReadAloudUsesOnlyTheSuccessfulTranslationAndTargetLanguage()
+    {
+        var speech = new FakeTextToSpeechService();
+        var service = new FixedTranslationService(
+            TranslationResult.Success("Merhaba", "MyMemory", "en", "tr"));
+        using var form = CreateForm(service, speech: speech);
+        form.SourceTextInput.Text = "hello";
+
+        await form.TranslateCurrentInputAsync();
+        form.StartSpeakingCurrentTranslation();
+
+        Assert.Equal("Merhaba", speech.Text);
+        Assert.Equal("tr", speech.LanguageCode);
+        Assert.Equal(
+            "Reading the translation aloud with a local Windows voice.",
+            form.StatusMessage);
+    }
+
+    [Fact]
+    public async Task MissingCompatibleVoiceIsShownAsRecoverableFeedback()
+    {
+        var speech = new FakeTextToSpeechService
+        {
+            StartResult = SpeechOperationResult.NoCompatibleVoice
+        };
+        var service = new FixedTranslationService(
+            TranslationResult.Success("Merhaba", "MyMemory", "en", "tr"));
+        using var form = CreateForm(service, speech: speech);
+        form.SourceTextInput.Text = "hello";
+
+        await form.TranslateCurrentInputAsync();
+        form.StartSpeakingCurrentTranslation();
+
+        Assert.Contains("No installed speech voice supports Turkish.", form.StatusMessage);
+    }
+
+    private static MainForm CreateForm(
+        ITranslationService translationService,
+        FakeHistoryRepository? history = null,
+        FakeTextToSpeechService? speech = null) =>
+        new(translationService, Catalog(), history ?? new FakeHistoryRepository(), speech ?? new FakeTextToSpeechService());
 
     private sealed class PendingTranslationService : ITranslationService
     {
@@ -130,8 +219,10 @@ public class MainFormTests
 
     private sealed class TestMainForm(
         ITranslationService translationService,
-        LanguageCatalog languageCatalog)
-        : MainForm(translationService, languageCatalog)
+        LanguageCatalog languageCatalog,
+        IHistoryRepository historyRepository,
+        ITextToSpeechService textToSpeechService)
+        : MainForm(translationService, languageCatalog, historyRepository, textToSpeechService)
     {
         public FormClosingEventArgs RaiseUserClosing()
         {
@@ -139,6 +230,49 @@ public class MainFormTests
             OnFormClosing(args);
             return args;
         }
+    }
+
+    private sealed class FakeHistoryRepository : IHistoryRepository
+    {
+        public List<TranslationHistoryItem> Items { get; } = [];
+        public Exception? SaveFailure { get; init; }
+
+        public Task<IReadOnlyList<TranslationHistoryItem>> LoadAsync(
+            CancellationToken cancellationToken = default) =>
+            Task.FromResult<IReadOnlyList<TranslationHistoryItem>>(Items.ToArray());
+
+        public Task SaveAsync(
+            TranslationHistoryItem item,
+            CancellationToken cancellationToken = default)
+        {
+            if (SaveFailure is not null)
+                return Task.FromException(SaveFailure);
+
+            Items.Add(item);
+            return Task.CompletedTask;
+        }
+
+        public Task ClearAsync(CancellationToken cancellationToken = default)
+        {
+            Items.Clear();
+            return Task.CompletedTask;
+        }
+    }
+
+    private sealed class FakeTextToSpeechService : ITextToSpeechService
+    {
+        public string? Text { get; private set; }
+        public string? LanguageCode { get; private set; }
+        public SpeechOperationResult StartResult { get; init; } = SpeechOperationResult.Started;
+
+        public SpeechOperationResult StartSpeaking(string text, string languageCode)
+        {
+            Text = text;
+            LanguageCode = languageCode;
+            return StartResult;
+        }
+
+        public SpeechOperationResult StopSpeaking() => SpeechOperationResult.Stopped;
     }
 
     private sealed record PendingRequest(TranslationRequest Request, CancellationToken CancellationToken)

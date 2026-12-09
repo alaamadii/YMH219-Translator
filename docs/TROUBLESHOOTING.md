@@ -1,6 +1,6 @@
 # Troubleshooting Guide
 
-> Phase 04 API diagnostics are implemented as typed results. UI messages and user-facing recovery are pending Phase 05.
+> Translation diagnostics, local history recovery feedback, and local speech-unavailable feedback are implemented. Manual UI/history/speech acceptance remains pending.
 
 | Problem | Likely cause | Suggested diagnostic |
 |---|---|---|
@@ -14,8 +14,9 @@
 | Provider response invalid | JSON schema changed, non-JSON response | Inspect sanitized sample response, update DTO tests |
 | Wrong characters | Unicode/display controls | Verify UTF-8 response and font |
 | Languages missing | Provider doesn't support requested code | Check official language support |
-| History won't load | Missing/corrupt local JSON | Back up file safely; handle error rather than overwrite |
-| TTS silent | No voice installed for selected language | Check Windows voices; feature is optional |
+| History won't load | Malformed/unsupported JSON or interrupted `.tmp` write | History is not silently replaced; use the confirmed **Clear history** action only if deletion is intended |
+| Cannot save history | Profile permissions, disk issue, or unreadable history file | Review the status message; clear invalid history explicitly if desired |
+| TTS unavailable/silent | No compatible voice, speech engine, or audio output | Check installed Windows voices and output device; actual playback may require manual verification |
 
 ## Report an issue
 Record Windows and .NET versions, reproducible steps, sanitized errors, expected/actual results and the PR/commit. Never share API keys or private translation text.
@@ -26,7 +27,7 @@ Record Windows and .NET versions, reproducible steps, sanitized errors, expected
 3. Check network/provider using non-sensitive input.
 4. Inspect sanitized response status/schema, not full URI.
 5. Reproduce UI issues using delayed fake service.
-6. Preserve corrupted history before recovery. These are planned procedures, not verified fixes.
+6. Do not copy or share history files or temporary write files; they may contain translation text. Clear unreadable data only with the user's explicit confirmation.
 
 ## Phase 02 setup checks
 The current environment has .NET SDK 10.0.402. If another machine lacks the SDK, install a compatible stable .NET 10 SDK and check `dotnet --list-sdks` and `global.json` roll-forward. For Windows targeting errors inspect `EnableWindowsTargeting`; GUI execution requires Windows. For NuGet or test discovery failures inspect restore output and test SDK packages.

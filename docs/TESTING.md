@@ -1,6 +1,6 @@
 # Testing Strategy and Evidence
 
-> **Phase 05 status:** deterministic App orchestration, Core, and Infrastructure tests pass locally. Manual WinForms acceptance and live UI/provider verification remain pending.
+> **Phase 06 status:** Release build and all deterministic Core, Infrastructure, and App tests pass locally. Manual WinForms, history, live UI/provider, and actual speech playback acceptance remain pending.
 
 ## Layers
 - Unit tests for request validation, mapping of error states, language catalog, UI-independent logic.
@@ -24,9 +24,9 @@
 | TC-10 | Repeated click | No duplicate/conflicting result | Translate is disabled while active; manual interaction test pending |
 | TC-11 | Slow response | UI remains responsive | Async path implemented; manual window responsiveness test pending |
 | TC-12 | Turkish/Arabic Unicode | Input/output correctly handled | UTF-8 query encoding tested; Arabic RTL behavior implemented; rendered UI check pending |
-| TC-13 | History persistence (optional) | After restart previous entry available | Planned |
-| TC-14 | Corrupt history (optional) | Safe recovery/error | Planned |
-| TC-15 | Missing TTS voice (optional) | Error, no crash | Planned |
+| TC-13 | History persistence (optional) | Explicitly saved item survives reload | Repository round-trip test passed; actual app restart walkthrough pending |
+| TC-14 | Corrupt history (optional) | Error without silent overwrite; user can delete | Malformed/unsupported/interrupted-write refusal and clear tests passed; History UI walkthrough pending |
+| TC-15 | Missing TTS voice (optional) | Recoverable feedback; no crash | App fake-service test passed; installed voices vary and app audio was not tested |
 | TC-16 | Wrong or missing API key if used | No key leaked; failure clear | Not applicable to current keyless provider |
 
 ## Release validation commands
@@ -49,7 +49,7 @@ dotnet test Translator.slnx --configuration Release --no-build
 - Issue/PR:
 
 ## Exit criteria
-Mandatory functional scenarios completed, actual test evidence recorded, two genuine application screenshots and a usable README. Hardware/voice and live network tests must not be falsely described as CI coverage.
+Mandatory functional scenarios completed, actual test evidence recorded, two genuine application screenshots and a usable README. History restart/corruption UI checks, hardware/voice playback and live network tests must not be falsely described as CI coverage.
 
 ## Phase 04 automated tests
 `MyMemoryTranslationServiceTests` uses a fake `HttpMessageHandler` and fixed JSON fixtures. It covers encoded Unicode/query delimiters, canonical codes, invalid input without a request, HTTP/provider rejection, malformed/incomplete responses, network errors, caller cancellation, and configured timeout. No automated test contacts MyMemory.
@@ -86,3 +86,17 @@ Environment: Windows x64, .NET SDK 10.0.402.
 - `dotnet test Translator.slnx --configuration Release --no-build` — passed; 42 tests total (21 Core, 16 Infrastructure, 5 App), 0 failed, 0 skipped.
 - Manual WinForms launch, live UI translation, visual responsiveness, offline demonstration, and screenshots — not performed; remain acceptance work.
 - PR #6 Windows `build-test` passed for implementation commit `be8e25c`: [run 48270473857](https://github.com/alaamadii/YMH219-Translator/actions/runs/48270473857).
+
+## Phase 06 automated tests
+`JsonHistoryRepositoryTests` uses fixed records and an isolated temporary directory. It verifies missing-file behavior, JSON round-trip, refusal to replace malformed, unsupported-version, or interrupted-write data, and explicit deletion of unreadable history and interrupted-write files. `MainFormTests` uses fake history and speech services to verify that translations are not saved automatically, explicit save content, visible corrupt-history feedback, translated-output-only speech input, target language selection, and recoverable missing-voice feedback. No test calls MyMemory or uses an actual speech engine/audio device.
+
+## Phase 06 provider/dependency and voice evidence
+On 2026-12-09, the Microsoft Learn `SpeechSynthesizer` and `GetInstalledVoices` API pages and NuGet `System.Speech` package page were checked; see [DECISIONS.md](DECISIONS.md) for links and compatibility details. `dotnet restore` and the Windows-targeted Release build verified package integration. Windows voice enumeration on this machine found one enabled English (`en-US`) voice and no Turkish voice. This was an availability check, not an audio playback test; actual app speech playback remains pending.
+
+## Phase 06 command evidence
+Environment: Windows x64, .NET SDK 10.0.402.
+
+- `dotnet restore Translator.slnx` — passed; the App test project restored and the remaining projects were up to date.
+- `dotnet build Translator.slnx --configuration Release --no-restore` — passed; 0 warnings, 0 errors.
+- `dotnet test Translator.slnx --configuration Release --no-build` — passed; 52 tests total (21 Core, 22 Infrastructure, 9 App), 0 failed, 0 skipped.
+- Live MyMemory requests, WinForms UI acceptance, history across app restarts, manual corrupt-file recovery, actual speech playback, and screenshots — not performed.

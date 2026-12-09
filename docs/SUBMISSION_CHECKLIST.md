@@ -1,6 +1,6 @@
 # Final Submission Checklist
 
-Teacher handout: **Çok Dilli Sözlük ve Çeviri Uygulaması (API)**. All items below are unchecked because this is only STEP 01.
+Teacher handout: **Çok Dilli Sözlük ve Çeviri Uygulaması (API)**. This remains a final-acceptance checklist; an implemented feature is not checked off until the required acceptance evidence exists.
 
 ## Mandatory functionality
 - [ ] Source and target language selections and source text entry
@@ -25,10 +25,10 @@ Teacher handout: **Çok Dilli Sözlük ve Çeviri Uygulaması (API)**. All items
 - [ ] Submission occurs before deadline published via official course channel
 
 ## Optional functionality
-- [ ] Translation history display (optional)
-- [ ] File-persisted history (optional)
-- [ ] Predefined language list (optional)
-- [ ] Spoken translation (optional)
+- [ ] Translation history display — implemented; manual UI walkthrough pending
+- [ ] File-persisted history — implemented and repository-tested; app restart walkthrough pending
+- [ ] Predefined language list — implemented for English and Turkish; provider coverage is not exhaustive
+- [ ] Spoken translation — local adapter implemented; actual audio playback is pending
 
 ## Required evidence record
 Link each implemented required feature to a source path, manual/automated test result, and (when relevant) screenshot. See REQUIREMENTS.md.
