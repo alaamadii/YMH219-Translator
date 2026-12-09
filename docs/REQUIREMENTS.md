@@ -1,7 +1,7 @@
 # Software Requirements Specification
 
 ## Source and status
-Derived from the three-page **Çok Dilli Sözlük ve Çeviri Uygulaması (API)** professor handout. Requirements below distinguish **Teacher required** from **Teacher optional** and **Engineering recommendation**. The Core phase is merged and the API adapter is implemented; the user-facing application workflow is not complete. Phase-specific evidence below must not be read as end-to-end acceptance.
+Derived from the three-page **Çok Dilli Sözlük ve Çeviri Uygulaması (API)** professor handout. Requirements below distinguish **Teacher required** from **Teacher optional** and **Engineering recommendation**. Core, API, and WinForms workflow implementations are present; manual end-to-end UI acceptance is still pending. Phase-specific evidence below must not be read as complete assignment acceptance.
 
 ## Functional requirements
 
@@ -11,16 +11,16 @@ Derived from the three-page **Çok Dilli Sözlük ve Çeviri Uygulaması (API)**
 | FR-02 | Teacher required | Translate by asynchronous API request | Real response displayed; UI remains responsive while awaiting | ITranslationService + API client | Manual slow-response check, mocked client test |
 | FR-03 | Teacher required | Choose free/keyless or keyed translation API; document choice | README names provider, configuration, limitations | MyMemory; terms and usage limits documented | README and API_INTEGRATION.md |
 | FR-04 | Teacher required | Handle network or service failures without application exit | Offline, timeout, service errors show understandable messages; app remains open | Error mapping + UI feedback | Failure simulations |
-| FR-05 | Teacher required | Encapsulate translation in independent service class | Form does not perform HTTP and JSON parsing directly | `Translator.Infrastructure.Translation.MyMemoryTranslationService` | Infrastructure tests; UI wiring remains pending |
+| FR-05 | Teacher required | Encapsulate translation in independent service class | Form does not perform HTTP and JSON parsing directly | `Translator.Infrastructure.Translation.MyMemoryTranslationService` | Infrastructure tests; App composes the service |
 | FR-06 | Teacher scope note | Demonstrate offline error state | Offline attempt produces message and no crash | Translator error states | Manual test and screenshot |
 | FR-07 | Teacher scope note | Protect any API key | No key in source control; config ignored or securely supplied | Configuration policy | Secret review |
 | FR-08 | Teacher optional | Display translation history | User can view previous successful translations | HistoryForm + model | UI and tests |
 | FR-09 | Teacher optional | Save history to file | History remains after restart, and corrupted file handled | JsonHistoryRepository | Persistence test |
 | FR-10 | Teacher optional | Offer predefined language list | Supported language names and codes selectable | LanguageCatalog | Unit and UI tests |
 | FR-11 | Teacher optional | Read translated text aloud | Audible output when compatible local voice available; error otherwise | Windows TTS adapter | Manual hardware/voice test |
-| FR-12 | Engineering | Cancel in-flight requests | Cancel ends request safely, without stale result | CancellationTokenSource | Mocked delay test |
+| FR-12 | Engineering | Cancel in-flight requests | Cancel ends request safely, without stale result | Form-owned CancellationTokenSource | Deterministic App test; manual UI check pending |
 | FR-13 | Engineering | Validate empty/overlong input | Invalid input blocked with explanation | TranslationValidator | Unit tests |
-| FR-14 | Engineering | Avoid concurrent request confusion | Repeated actions do not show an outdated result | UI state controller | Manual integration test |
+| FR-14 | Engineering | Avoid concurrent request confusion | Repeated actions do not show an outdated result | Single active form request with cancellation and generation check | Deterministic App test; manual UI check pending |
 
 ## Non-functional requirements
 - NFR-01: C#/.NET Windows Forms desktop app compatible with Windows; target .NET 10 subject to SDK/runtime verification.
@@ -34,7 +34,7 @@ Derived from the three-page **Çok Dilli Sözlük ve Çeviri Uygulaması (API)**
 - NFR-09: Design understandable enough for a short oral explanation and modification.
 
 ## Traceability policy
-Update each row with real source paths, test names, actual results and PR references. Phase 04 verifies the API adapter in isolation only; it does not verify the WinForms acceptance flow.
+Update each row with real source paths, test names, actual results and PR references. Phase 05 automated tests exercise form orchestration with a fake service, but do not verify a live UI session or provider availability.
 
 ## Acceptance walkthrough
 1. Enter English text; select a supported second language; translate using live provider; verify result is displayed.
@@ -60,7 +60,15 @@ PR #4 merged Core models, `ITranslationService`, typed errors, configurable `Lan
 ## Phase 04 traceability
 - FR-03: MyMemory endpoint, usage limits, terms, and privacy caveats recorded in [API_INTEGRATION.md](API_INTEGRATION.md) and README. Official documentation did not provide an exhaustive supported-language list or full response schema.
 - FR-05: `src/Translator.Infrastructure/Translation/MyMemoryTranslationService.cs` implements the service boundary; provider JSON DTOs remain in Infrastructure.
-- FR-02: asynchronous HTTP parsing is implemented and tested, but the WinForms controls and end-to-end user workflow are not yet integrated.
+- FR-02: asynchronous HTTP parsing was implemented/tested in Phase 04; Phase 05 now connects it to WinForms. Manual live translation through the UI remains pending.
 - FR-04/07: typed network, timeout, cancellation, rate-limit, provider, and invalid-response results are implemented; user-facing messages and key management remain outside this phase. The chosen provider currently requires no key.
 - Automated infrastructure tests use a fake handler; a separate manual `Hello` / `en|tr` smoke request was made on 2026-12-09. It does not validate any other language pair.
-- Phase 04 implementation is under review in [PR #5](https://github.com/alaamadii/YMH219-Translator/pull/5); it has not been merged.
+- Phase 04 implementation is merged in [PR #5](https://github.com/alaamadii/YMH219-Translator/pull/5).
+
+## Phase 05 traceability
+- FR-01/10/13: `MainForm` exposes English and Turkish selectors, accepts Unicode text, updates a UTF-8 byte count, and uses `TranslationValidator` before calling the service. Only the `en|tr` direction has a recorded live check.
+- FR-02/05: `Program` creates one finite-timeout `HttpClient`, `LanguageCatalog`, and `MyMemoryTranslationService`; `MainForm` calls the `ITranslationService` asynchronously. No HTTP or JSON parsing is in the Form.
+- FR-04/06: `MainForm` maps typed failures to user-facing status messages and preserves input on failure. Automated App test `NetworkFailurePreservesInputAndShowsActionableFeedback` uses a fixed service result; no manual offline UI demonstration has yet been performed.
+- FR-12/14: `MainForm` cancels a request when inputs change and ignores stale completions. `EditedRequestCannotBeOverwrittenByAnOlderResponse` verifies this with a deterministic fake.
+- Privacy: a visible notice says translation text is sent to MyMemory and may be retained. No request is sent while typing; only the Translate action invokes the service.
+- Phase 05 remains pending manual UI/live-flow acceptance and screenshots. Do not treat automated App tests as provider or visual acceptance evidence.

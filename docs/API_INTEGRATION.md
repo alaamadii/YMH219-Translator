@@ -18,7 +18,7 @@ The terms state that submitted segments are collected and stored long-term and m
 
 The API specification does **not** document a complete response schema or an exhaustive supported-language list. A separate live smoke check on 2026-12-09 sent only the non-sensitive text `Hello` for `en|tr`; it returned HTTP 200, numeric `responseStatus: 200`, and `responseData.translatedText: "Selam."`. This verified that one pair and the minimal fields consumed by this adapter worked at that time. It does not establish broader language support, provider availability, or response stability.
 
-The adapter accepts a configured `LanguageCatalog`, validates requests against it and uses each catalog entry's canonical code. Only provider-verified languages should be put in the catalog. At this phase, only the `en|tr` pair has been manually verified. Do not treat other planned language codes as confirmed.
+The adapter accepts a configured `LanguageCatalog`, validates requests against it and uses each catalog entry's canonical code. The WinForms composition currently configures only English (`en`) and Turkish (`tr`). The `en|tr` direction alone has been manually verified; reverse direction and other language pairs are not claimed as manually verified. The catalog is a conservative application allow-list, not a claim that the provider supports no other languages.
 
 ## Implementation
 
@@ -28,6 +28,8 @@ The adapter accepts a configured `LanguageCatalog`, validates requests against i
 - It encodes `q` and `langpair` once as URI query values and sends no credentials or user data beyond the explicit translation request.
 - It parses only the observed `responseStatus` and `responseData.translatedText` fields. Missing, malformed, empty, or non-200 provider responses are not treated as translations. Unrecognized provider fields are ignored.
 - The adapter does not log request URIs, source text, translated text, or response bodies.
+- `Program` creates one reusable 30-second-timeout `HttpClient` for the application lifetime and injects the adapter into `MainForm`.
+- `MainForm` calls the service only in response to an explicit Translate action; language/text edits do not send requests.
 
 ## Error mapping
 

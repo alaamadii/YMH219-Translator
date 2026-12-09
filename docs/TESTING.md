@@ -1,6 +1,6 @@
 # Testing Strategy and Evidence
 
-> **Phase 04 status:** deterministic API-adapter tests and the full local test suite have been run as recorded below. WinForms acceptance tests remain pending.
+> **Phase 05 status:** deterministic App orchestration, Core, and Infrastructure tests pass locally. Manual WinForms acceptance and live UI/provider verification remain pending.
 
 ## Layers
 - Unit tests for request validation, mapping of error states, language catalog, UI-independent logic.
@@ -12,28 +12,28 @@
 ## Planned test cases
 | ID | Scenario | Expected outcome | Status |
 |---|---|---|---|
-| TC-01 | Valid provider response | Translated content shown | Adapter fixture test passed; UI display pending |
-| TC-02 | Empty input | Validation error, no request | Core validation tested; adapter rejects invalid requests |
+| TC-01 | Valid provider response | Translated content shown | Adapter fixture test passed; App fake-service flow tested; live UI pending |
+| TC-02 | Empty input | Validation error, no request | Core validation and App no-service-call test passed |
 | TC-03 | Unsupported language | Validation error | Adapter rejects before HTTP |
-| TC-04 | Offline/DNS failure | Helpful message; no crash | Fake handler network failure maps to `Network`; UI message pending |
-| TC-05 | Timeout | Helpful timeout; retry possible | Simulated `HttpClient` timeout maps to `Timeout`; UI message pending |
-| TC-06 | HTTP 429 | Quota/rate limit message | Adapter maps to `RateLimited` |
-| TC-07 | HTTP 5xx | Service error message | Adapter maps unsuccessful HTTP status to `ProviderRejected` |
-| TC-08 | Malformed/missing JSON | Provider response error | Adapter returns `InvalidResponse` |
-| TC-09 | User cancels request | Cancelled, no stale result | Adapter cancellation test passed; stale UI response handling pending |
-| TC-10 | Repeated click | No duplicate/conflicting result | Planned |
-| TC-11 | Slow response | UI remains responsive | Planned |
-| TC-12 | Turkish/Arabic Unicode | Input/output correctly handled | UTF-8 query encoding tested; rendered UI output pending |
+| TC-04 | Offline/DNS failure | Helpful message; no crash | Adapter maps network error; App fake-result feedback test passed; manual offline UI pending |
+| TC-05 | Timeout | Helpful timeout; retry possible | Adapter maps simulated timeout; UI message implemented; manual UI check pending |
+| TC-06 | HTTP 429 | Quota/rate limit message | Adapter maps to `RateLimited`; UI message implemented; manual UI check pending |
+| TC-07 | HTTP 5xx | Service error message | Adapter maps unsuccessful HTTP status; UI message implemented; manual UI check pending |
+| TC-08 | Malformed/missing JSON | Provider response error | Adapter returns `InvalidResponse`; UI message implemented; manual UI check pending |
+| TC-09 | User cancels request | Cancelled, no stale result | Adapter cancellation test passed; App verifies input-edit and close cancellation/stale rejection; Cancel button manual test pending |
+| TC-10 | Repeated click | No duplicate/conflicting result | Translate is disabled while active; manual interaction test pending |
+| TC-11 | Slow response | UI remains responsive | Async path implemented; manual window responsiveness test pending |
+| TC-12 | Turkish/Arabic Unicode | Input/output correctly handled | UTF-8 query encoding tested; Arabic RTL behavior implemented; rendered UI check pending |
 | TC-13 | History persistence (optional) | After restart previous entry available | Planned |
 | TC-14 | Corrupt history (optional) | Safe recovery/error | Planned |
 | TC-15 | Missing TTS voice (optional) | Error, no crash | Planned |
 | TC-16 | Wrong or missing API key if used | No key leaked; failure clear | Not applicable to current keyless provider |
 
-## Commands to run after initialization
+## Release validation commands
 ```powershell
-dotnet restore
-dotnet build --configuration Release
-dotnet test --configuration Release
+dotnet restore Translator.slnx
+dotnet build Translator.slnx --configuration Release --no-restore
+dotnet test Translator.slnx --configuration Release --no-build
 ```
 
 ## Evidence template
@@ -61,7 +61,7 @@ On 2026-12-09, one non-sensitive `Hello` request for `en|tr` returned HTTP 200 a
 Still pending: build and launch the integrated WinForms app, test responsiveness/cancellation/offline behavior, record OS/SDK/date and actual results, and capture genuine success/error screenshots. CI and automated tests must remain independent of provider uptime.
 
 ## Phase 02 smoke tests
-Two tests per library check assembly identity and absence of forbidden assembly references (four planned executions). These are not translation tests; assembly metadata checks do not replace inspection of project references. Run dotnet restore Translator.slnx, dotnet build Translator.slnx -c Release --no-restore, dotnet test Translator.slnx -c Release --no-build. Actual counts/results pending CI; no local execution.
+The Core and Infrastructure architecture suites include four assembly identity/reference checks. They run as part of the full Release test commands above and passed in the Phase 05 run. These are not translation tests; assembly metadata checks do not replace inspection of project references.
 
 ## Phase 03 tests
 `DomainTests` contains deterministic validation, catalog, result invariant and request privacy tests; architecture tests verify assembly boundaries.
@@ -74,3 +74,15 @@ Environment: Windows x64, .NET SDK 10.0.402.
 - `dotnet test Translator.slnx --configuration Release --no-build` — passed; 37 tests total (21 Core, 16 Infrastructure), 0 failed, 0 skipped.
 - Targeted `dotnet test tests\Translator.Infrastructure.Tests\Translator.Infrastructure.Tests.csproj --configuration Release` — passed 16 Infrastructure tests.
 - Windows .NET CI passed for implementation commit `5b9f512`: [run 48246688432](https://github.com/alaamadii/YMH219-Translator/actions/runs/48246688432).
+
+## Phase 05 automated tests
+`MainFormTests` uses deterministic fake `ITranslationService` implementations and never calls MyMemory. It verifies that typing and empty input cause no service call, network failures preserve source text and show actionable feedback, and editing/closing cancels active tokens while preventing late results from updating the form.
+
+## Phase 05 command evidence
+Environment: Windows x64, .NET SDK 10.0.402.
+
+- `dotnet restore Translator.slnx` — passed.
+- `dotnet build Translator.slnx --configuration Release --no-restore` — passed; 0 warnings, 0 errors.
+- `dotnet test Translator.slnx --configuration Release --no-build` — passed; 42 tests total (21 Core, 16 Infrastructure, 5 App), 0 failed, 0 skipped.
+- Manual WinForms launch, live UI translation, visual responsiveness, offline demonstration, and screenshots — not performed; remain acceptance work.
+- PR #6 Windows `build-test` passed for implementation commit `be8e25c`: [run 48270473857](https://github.com/alaamadii/YMH219-Translator/actions/runs/48270473857).
