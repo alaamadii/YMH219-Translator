@@ -88,4 +88,15 @@ PR #4 merged. Added immutable request/language models, typed result/error, async
 - **Author details:** the author requested omission of the student number; README includes the author's name only and the checklist requirement remains pending.
 - **Manual acceptance:** one user-authorized live UI request using generic `Hello` for `en|tr` displayed a response on 2026-12-09. This single check does not verify other pairs. Offline behavior, responsiveness/cancellation, history restart/corruption, and speech playback remain unverified.
 - **Validation:** `dotnet restore Translator.slnx` passed. The normal-output Release build was blocked because the already-open Translator.App held output assemblies; without closing it, an isolated-output Release build passed with 0 warnings/errors. `dotnet test Translator.slnx --configuration Release --no-build` and the test run against isolated outputs both passed 58 tests (21 Core, 23 Infrastructure, 14 App), 0 failed/skipped. Exact commands are in TESTING.md.
-- **PR:** [#9](https://github.com/alaamadii/YMH219-Translator/pull/9) — open against `main`; CI status not checked.
+- **CI:** Windows `.NET CI` `build-test` passed for PR #9, run [48368487802](https://github.com/alaamadii/YMH219-Translator/actions/runs/48368487802).
+- **PR:** [#9](https://github.com/alaamadii/YMH219-Translator/pull/9) — merged into `main` (`5598c61`).
+
+## Phase 09 — README and submission polish
+- **Branch:** `docs/readme-polish`
+- **Base:** `origin/main` at `5598c61`, including merged PR #9.
+- **Scope:** submission-facing README and directly related documentation only; no application code or behavior changes.
+- **Documentation:** reorganized README around assignment-facing features, screenshots, technologies/NuGet, setup, use, architecture, tests, privacy, and limitations; renamed screenshot files to stable ASCII paths; reconciled Phase 08 merge and CI status.
+- **Author details:** the author's name remains present and the student number remains omitted at the author's request; the teacher-required checklist item stays incomplete.
+- **Validation:** on 2026-12-10, `dotnet restore Translator.slnx` passed; Release build passed with 0 warnings/errors; all 58 tests passed (21 Core, 23 Infrastructure, 14 App), 0 failed/skipped. `git diff --check` passed, all repository-relative Markdown links resolved, and Git blob hashes confirmed that the screenshot renames did not alter image content. GitHub reported the repository as public with `main` as its default branch.
+- **CI:** Windows `.NET CI` `build-test` passed for implementation commit `865d74a` in [run 48639704499](https://github.com/alaamadii/YMH219-Translator/actions/runs/48639704499). GitHub emitted a non-blocking Node.js 20 deprecation annotation for the workflow's `actions/*@v4` dependencies.
+- **PR:** [#10](https://github.com/alaamadii/YMH219-Translator/pull/10) — open against `main`; do not merge without explicit approval.

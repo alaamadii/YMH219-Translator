@@ -1,6 +1,6 @@
 # Testing Strategy and Evidence
 
-> **Phase 08 status:** Phase 07's Release build and 58 deterministic tests passed, and PR #8's Windows CI passed. Two user-provided application screenshots are now linked in README. Full WinForms, history, live UI/provider, and actual speech playback acceptance remain pending.
+> **Phase 09 status:** Phase 08 is merged. Phase 09 local validation and PR #10 Windows CI passed; README and screenshot paths are polished without application-code changes. Full WinForms, history, live UI/provider, and actual speech playback acceptance remain pending.
 
 ## Layers
 - Unit tests for request validation, mapping of error states, language catalog, UI-independent logic.
@@ -128,4 +128,17 @@ Environment: Windows x64, .NET SDK 10.0.402.
 - `dotnet test Translator.slnx --configuration Release --no-build` — passed; 58 tests total (21 Core, 23 Infrastructure, 14 App), 0 failed, 0 skipped.
 - `$phase8OutDir = Join-Path $env:TEMP 'YMH219-Phase08-build'; dotnet test Translator.slnx --configuration Release --no-build "-p:OutDir=$phase8OutDir\"` — passed; same 58 tests from the isolated Release outputs, 0 failed/skipped.
 - PR #8's Windows `.NET CI` `build-test` passed: [run 48343339890](https://github.com/alaamadii/YMH219-Translator/actions/runs/48343339890).
-- PR #9 is open against `main`; its CI status has not been checked.
+- PR #9 is merged into `main` at `5598c61`; Windows `.NET CI` `build-test` passed in [run 48368487802](https://github.com/alaamadii/YMH219-Translator/actions/runs/48368487802).
+
+## Phase 09 documentation validation
+- Scope: README, screenshot filenames, and evidence reconciliation only; no application code changes.
+- Date/environment: 2026-12-10, Windows x64, .NET SDK 10.0.402.
+- `dotnet restore Translator.slnx` — passed; all projects up to date.
+- `dotnet build Translator.slnx --configuration Release --no-restore` — passed; 0 warnings, 0 errors.
+- `dotnet test Translator.slnx --configuration Release --no-build` — passed; 58 tests total (21 Core, 23 Infrastructure, 14 App), 0 failed, 0 skipped.
+- `git diff --check` — passed; only the configured LF-to-CRLF working-copy notice was emitted for README.
+- Repository-relative Markdown link validation — passed; all local document and image targets resolve.
+- Screenshot integrity — passed; each renamed file has the same Git blob hash as its Phase 08 source image.
+- GitHub repository visibility — verified public; default branch is `main`.
+- PR #10 Windows `.NET CI` `build-test` — passed for implementation commit `865d74a` in [run 48639704499](https://github.com/alaamadii/YMH219-Translator/actions/runs/48639704499).
+- CI annotation — GitHub reported that the `actions/*@v4` dependencies target deprecated Node.js 20 and are being forced onto Node.js 24. This did not fail restore, build, or tests; updating action majors is separate workflow maintenance.

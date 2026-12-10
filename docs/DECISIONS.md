@@ -41,7 +41,7 @@
 - **Status:** Accepted
 - **Context:** assignment grading includes README, Git history and ability to explain work.
 - **Choice:** keep planned/implemented/verified separate; no fabricated screenshots, metrics or passing tests.
-- **Consequences:** documents must be revised on every PR. Record exact automated and manual evidence separately; screenshots do not prove a live provider check, and passing unit tests do not close end-to-end acceptance gaps. Omit author details not supplied or explicitly declined; never invent them.
+- **Consequences:** documents must be revised on every PR. Keep README focused on setup, use, architecture, evidence, privacy, and limitations; keep phase/PR bookkeeping in the development documents. Record automated and manual evidence separately: screenshots do not prove a live provider check, and passing unit tests do not close end-to-end acceptance gaps. Omit author details not supplied or explicitly declined; never invent them.
 
 ## ADR-007 — Request ownership
 - **Status:** Accepted and implemented
