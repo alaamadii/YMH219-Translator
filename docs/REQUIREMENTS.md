@@ -1,7 +1,7 @@
 # Software Requirements Specification
 
 ## Source and status
-Derived from the three-page **Çok Dilli Sözlük ve Çeviri Uygulaması (API)** professor handout. Requirements below distinguish **Teacher required** from **Teacher optional** and **Engineering recommendation**. Translation, UI, local history, and speech integrations are implemented on their respective phases; Phase 07 quality work is merged. Phase 08 has linked two genuine screenshots, but manual end-to-end UI acceptance remains pending. Phase-specific evidence below must not be read as complete assignment acceptance.
+Derived from the three-page **Çok Dilli Sözlük ve Çeviri Uygulaması (API)** professor handout. Requirements below distinguish **Teacher required** from **Teacher optional** and **Engineering recommendation**. Translation, UI, local history, and speech integrations are implemented on their respective phases. Phase 08 and its screenshot evidence are merged; Phase 09 is polishing the submission-facing documentation. Manual end-to-end UI acceptance remains pending, and phase-specific evidence below must not be read as complete assignment acceptance.
 
 ## Functional requirements
 
@@ -94,4 +94,10 @@ PR #4 merged Core models, `ITranslationService`, typed errors, configurable `Lan
 - Author identity: README names Alaa Madi. The student number is omitted at the author's request; the checklist item remains incomplete if required by the course.
 - One user-authorized live UI request using generic `Hello` for `en|tr` displayed a response on 2026-12-09. This single check does not verify the reverse direction or repeatability. Offline behavior, responsiveness/cancellation, history restart/corruption, and actual speech playback remain pending.
 - Phase 08 local restore passed; an isolated-output Release build passed with 0 warnings/errors; Release tests passed 58 (21 Core, 23 Infrastructure, 14 App), 0 failed/skipped. The standard-output build initially encountered locked files because the app was left open; see TESTING.md.
-- [PR #9](https://github.com/alaamadii/YMH219-Translator/pull/9) is open against `main`; CI status has not been checked.
+- [PR #9](https://github.com/alaamadii/YMH219-Translator/pull/9) is merged into `main` at `5598c61`; Windows `build-test` passed in [run 48368487802](https://github.com/alaamadii/YMH219-Translator/actions/runs/48368487802).
+
+## Phase 09 traceability
+- NFR-07 documentation: README is reorganized to expose the required purpose, technologies and NuGet package, setup/run steps, features, two genuine screenshots, limitations, and author identity without requiring readers to understand internal phase bookkeeping.
+- Screenshot assets retain their original image bytes and are renamed to `docs/images/01-successful-translation.png` and `docs/images/02-ready-state.png` for stable relative links.
+- No functional requirement or application code changes in this phase. The student number and remaining manual acceptance items stay explicitly incomplete rather than being fabricated.
+- On 2026-12-10, restore passed, Release build passed with 0 warnings/errors, and all 58 tests passed (21 Core, 23 Infrastructure, 14 App). All repository-relative Markdown links resolved, the renamed screenshot Git blob hashes matched their originals, and GitHub reported the repository as public. PR evidence is pending.

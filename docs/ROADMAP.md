@@ -1,6 +1,6 @@
 # Development Roadmap
 
-> Current status: Phases 01–07 are merged, and Phase 07 Windows CI passed. Phase 08 is preparing submission evidence; full manual acceptance remains pending.
+> Current status: Phases 01–08 are merged and their Windows CI checks passed. Phase 09 is polishing the submission-facing README and evidence; full manual acceptance remains pending.
 
 | Step | Planned branch | Deliverables | Status |
 |---|---|---|---|
@@ -11,7 +11,8 @@
 | 05 — UI | `feat/translator-ui` | WinForms inputs, output, responsiveness, failures | Merged (PR #6); manual UI acceptance pending |
 | 06 — Optional enhancements | `feat/history-and-enhancements` | Explicit local JSON history, Windows TTS where supported | Merged (PR #7); manual UI/voice acceptance pending |
 | 07 — Quality | `fix/quality-and-testing` | Error tests, security review, manual tests | Merged (PR #8); Windows CI passed; full manual acceptance pending |
-| 08 — Submission | `docs/final-submission` | Genuine screenshots, README, evidence and checklist | PR #9 open; two screenshots linked; manual acceptance and checklist items pending |
+| 08 — Submission | `docs/final-submission` | Genuine screenshots, README, evidence and checklist | Merged (PR #9); Windows CI passed; manual acceptance gaps remain |
+| 09 — Documentation polish | `docs/readme-polish` | Submission-facing README, stable screenshot paths, evidence reconciliation | Local validation passed; PR pending; no application code changes |
 
 ## Dependencies
 - STEP 02 requires STEP 01 review and verified SDK.
@@ -46,4 +47,7 @@ The WinForms form provides English/Turkish selectors, text input and output, UTF
 The `fix/quality-and-testing` branch adds deterministic coverage for response-body I/O failures mapping to `Network` and for UI feedback for timeout, rate limit, provider rejection, invalid response, and unexpected typed errors. A code review checked production projects for logging of submitted/translated text, request URIs, and credentials; no such logging or credentials were found. Release validation passed with 58 tests (21 Core, 23 Infrastructure, 14 App), 0 failed or skipped, and a build with 0 warnings/errors. A local UI check confirmed empty-input validation without sending a request. [PR #8](https://github.com/alaamadii/YMH219-Translator/pull/8) is merged into `main`; its Windows `build-test` check passed. Live provider, full translation workflow, offline demonstration, history restart/corruption walkthrough, and speech playback remain pending. Screenshots are now present; see [TESTING.md](TESTING.md).
 
 ## Phase 08 status
-The `docs/final-submission` branch is based on `origin/main` at `1085999`, including merged PR #8. Two user-provided application screenshots in `docs/images/` are linked in README. One user-authorized live UI request using generic `Hello` for `en|tr` displayed a response on 2026-12-09; this does not verify other pairs or repeatability. The author requested that the student number be omitted, so the corresponding checklist item remains unchecked. Offline demonstration, responsiveness/cancellation, history restart/corruption walkthrough, speech playback, and other acceptance checks remain pending. [PR #9](https://github.com/alaamadii/YMH219-Translator/pull/9) is open against `main`; its CI status has not been checked.
+The `docs/final-submission` branch was based on `origin/main` at `1085999`, including merged PR #8. Two user-provided application screenshots in `docs/images/` are linked in README. One user-authorized live UI request using generic `Hello` for `en|tr` displayed a response on 2026-12-09; this does not verify other pairs or repeatability. The author requested that the student number be omitted, so the corresponding checklist item remains unchecked. Offline demonstration, responsiveness/cancellation, history restart/corruption walkthrough, speech playback, and other acceptance checks remain pending. [PR #9](https://github.com/alaamadii/YMH219-Translator/pull/9) is merged into `main` at `5598c61`; its Windows `build-test` check passed in [run 48368487802](https://github.com/alaamadii/YMH219-Translator/actions/runs/48368487802).
+
+## Phase 09 status
+The `docs/readme-polish` branch starts from merged Phase 08. It makes README easier to evaluate and use, gives the two screenshots stable ASCII filenames, and reconciles documentation with the actual PR #9 merge/CI result. Application code is unchanged. On 2026-12-10, restore passed, Release build passed with 0 warnings/errors, and all 58 deterministic tests passed; all relative Markdown links resolved and the renamed images retained their original Git blob hashes. The phase PR remains to be opened.
