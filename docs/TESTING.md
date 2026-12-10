@@ -1,6 +1,6 @@
 # Testing Strategy and Evidence
 
-> **Phase 09 status:** Phase 08 is merged and its Windows CI passed. README and screenshot paths are being polished without application-code changes. Full WinForms, history, live UI/provider, and actual speech playback acceptance remain pending.
+> **Phase 09 status:** Phase 08 is merged. Phase 09 local validation and PR #10 Windows CI passed; README and screenshot paths are polished without application-code changes. Full WinForms, history, live UI/provider, and actual speech playback acceptance remain pending.
 
 ## Layers
 - Unit tests for request validation, mapping of error states, language catalog, UI-independent logic.
@@ -140,4 +140,5 @@ Environment: Windows x64, .NET SDK 10.0.402.
 - Repository-relative Markdown link validation — passed; all local document and image targets resolve.
 - Screenshot integrity — passed; each renamed file has the same Git blob hash as its Phase 08 source image.
 - GitHub repository visibility — verified public; default branch is `main`.
-- PR CI — pending until the branch is pushed and the PR is opened.
+- PR #10 Windows `.NET CI` `build-test` — passed for implementation commit `865d74a` in [run 48639704499](https://github.com/alaamadii/YMH219-Translator/actions/runs/48639704499).
+- CI annotation — GitHub reported that the `actions/*@v4` dependencies target deprecated Node.js 20 and are being forced onto Node.js 24. This did not fail restore, build, or tests; updating action majors is separate workflow maintenance.
